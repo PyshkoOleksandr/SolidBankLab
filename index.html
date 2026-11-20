@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include('_head.ejs', {
+    pageTitle: 'Dashboard',
+    pageDescription: 'SolidBank Account Overview — manage dual-tier USD and EUR cards, cashback jar, recent transactions and spending analytics.'
+  }) %>
+</head>
+<body class="sb-body" data-page="dashboard">
+  <a class="sb-skip-link u-visually-hidden" href="#main-content">Skip to main content</a>
+
+  <div class="sb-shell">
+    <%- include('_sidebar.ejs', { activePage: 'dashboard' }) %>
+
+    <div class="sb-shell__content">
+      <%- include('_topbar.ejs', {
+        activePage: 'dashboard',
+        heading: 'Account Overview',
+        subtitle: 'Total net worth across SolidBank accounts · Updated just now',
+        primaryCtaHref: './transfers.html',
+        primaryCtaLabel: '↗ New Transfer',
+        mobileTitle: 'SolidBank',
+        mobileActionHref: './settings.html',
+        mobileActionLabel: 'Settings'
+      }) %>
+
+      <main id="main-content" class="sb-main sb-dashboard">
+        <section class="sb-section sb-dashboard__cards" aria-labelledby="cards-heading">
+          <div class="sb-section__header">
+            <h2 id="cards-heading" class="sb-section__title">
+              My Cards &amp; Accounts (<span data-cards-count>2</span>)
+            </h2>
+            <div class="sb-carousel-controls" aria-label="Card switcher controls">
+              <span class="sb-carousel-controls__hint">Scroll cards &harr;</span>
+              <button
+                type="button"
+                class="sb-btn sb-btn--secondary sb-btn--icon"
+                data-cards-prev
+                aria-label="Previous card"
+              >
+                <span aria-hidden="true">&lsaquo;</span>
+              </button>
+              <button
+                type="button"
+                class="sb-btn sb-btn--secondary sb-btn--icon"
+                data-cards-next
+                aria-label="Next card"
+              >
+                <span aria-hidden="true">&rsaquo;</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sb-dashboard__cards-grid" data-cards-container aria-live="polite">
+            <article class="sb-bank-card sb-bank-card--black" data-card-id="1">
+              <picture class="sb-bank-card__bg" aria-hidden="true">
+                <source
+                  type="image/webp"
+                  srcset="./assets/images/card-black-mesh-480.webp 480w, ./assets/images/card-black-mesh-960.webp 960w"
+                  sizes="(max-width: 767px) 328px, 340px"
+                />
+                <img
+                  src="./assets/images/card-black-mesh.png"
+                  alt=""
+                  width="480"
+                  height="280"
+                  decoding="async"
+                />
+              </picture>
+              <div class="sb-bank-card__top">
+                <span class="sb-badge sb-badge--accent">BLACK &middot; USD</span>
+                <span class="sb-bank-card__holder">OLEKSANDR PYSHKO</span>
+              </div>
+              <p class="sb-bank-card__balance">$14,850.40</p>
+              <p class="sb-bank-card__meta">4441 &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4829 &middot; VISA Platinum</p>
+            </article>
+
+            <article class="sb-bank-card sb-bank-card--white" data-card-id="2">
+              <picture class="sb-bank-card__bg" aria-hidden="true">
+                <source
+                  type="image/webp"
+                  srcset="./assets/images/card-white-mesh-480.webp 480w, ./assets/images/card-white-mesh-960.webp 960w"
+                  sizes="(max-width: 767px) 328px, 340px"
+                />
+                <img
+                  src="./assets/images/card-white-mesh.png"
+                  alt=""
+                  width="480"
+                  height="280"
+                  decoding="async"
+                />
+              </picture>
+              <div class="sb-bank-card__top">
+                <span class="sb-badge sb-badge--dark">WHITE &middot; EUR</span>
+                <span class="sb-bank-card__holder">OLEKSANDR PYSHKO</span>
+              </div>
+              <p class="sb-bank-card__balance">&euro;4,210.00</p>
+              <p class="sb-bank-card__meta">5375 &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 9104 &middot; Mastercard World</p>
+            </article>
+
+            <article class="sb-panel sb-cashback-card" aria-labelledby="cashback-heading">
+              <div class="sb-cashback-card__info">
+                <h3 id="cashback-heading" class="sb-cashback-card__title">Cashback &amp; Savings Jar</h3>
+                <p class="sb-cashback-card__amount" data-cashback-amount>+$148.60</p>
+                <p class="sb-cashback-card__rates" data-cashback-rates>2% Electronics &middot; 5% Cinema</p>
+              </div>
+              <button
+                type="button"
+                class="sb-btn sb-btn--secondary sb-btn--full"
+                data-withdraw-cashback
+              >
+                Withdraw to Card &rarr;
+              </button>
+            </article>
+          </div>
+
+          <div class="sb-carousel-indicator" aria-live="polite">
+            <span class="sb-carousel-indicator__dots" aria-hidden="true">
+              <span class="sb-carousel-indicator__dot sb-carousel-indicator__dot--active"></span>
+              <span class="sb-carousel-indicator__dot"></span>
+            </span>
+            <span class="sb-carousel-indicator__text" data-cards-indicator>1 of 2 &middot; Swipe cards &harr;</span>
+            <button type="button" class="sb-btn sb-btn--secondary sb-btn--sm" data-cards-switch-alt>
+              White &euro;4,210 &rarr;
+            </button>
+          </div>
+        </section>
+
+        <section class="sb-panel sb-quick-actions" aria-label="Quick banking actions">
+          <a href="./transfers.html" class="sb-btn sb-btn--primary">
+            <span aria-hidden="true">&#8599;</span>
+            <span>Send to Card</span>
+          </a>
+          <a href="./transfers.html#iban" class="sb-btn sb-btn--secondary">
+            <span aria-hidden="true">&#127974;</span>
+            <span>IBAN Payment</span>
+          </a>
+          <a href="./transfers.html#topup" class="sb-btn sb-btn--secondary">
+            <span aria-hidden="true">&#8601;</span>
+            <span>Top Up Account</span>
+          </a>
+          <a href="./settings.html" class="sb-btn sb-btn--ghost">
+            <span aria-hidden="true">&#9881;</span>
+            <span>Card Limits &amp; Security &rarr;</span>
+          </a>
+        </section>
+
+        <div class="sb-dashboard__lower">
+          <section class="sb-panel sb-recent" aria-labelledby="recent-heading">
+            <div class="sb-panel__header">
+              <h2 id="recent-heading" class="sb-panel__title">Recent Transactions</h2>
+              <a href="./transactions.html" class="sb-btn sb-btn--ghost sb-btn--sm">
+                See all <span data-total-tx-count>28</span> &rarr;
+              </a>
+            </div>
+
+            <ul class="sb-tx-list" data-recent-transactions aria-live="polite">
+              <li class="sb-tx-list__item">
+                <article class="sb-tx sb-tx--expense">
+                  <span class="sb-tx__icon" aria-hidden="true">&#8599;</span>
+                  <div class="sb-tx__info">
+                    <h3 class="sb-tx__merchant">Apple Store Kyiv</h3>
+                    <p class="sb-tx__meta">Electronics &middot; Today, 14:20 &middot; +2% Cashback</p>
+                  </div>
+                  <p class="sb-tx__amount sb-tx__amount--expense">-$1,199.00</p>
+                </article>
+              </li>
+              <li class="sb-tx-list__item">
+                <article class="sb-tx sb-tx--income">
+                  <span class="sb-tx__icon sb-tx__icon--income" aria-hidden="true">&#8601;</span>
+                  <div class="sb-tx__info">
+                    <h3 class="sb-tx__merchant">IT Consulting Payout &middot; IBAN</h3>
+                    <p class="sb-tx__meta">Salary &middot; Oct 15, 10:05 &middot; Zero Fee</p>
+                  </div>
+                  <p class="sb-tx__amount sb-tx__amount--income">+$3,450.00</p>
+                </article>
+              </li>
+              <li class="sb-tx-list__item">
+                <article class="sb-tx sb-tx--expense">
+                  <span class="sb-tx__icon" aria-hidden="true">&#8599;</span>
+                  <div class="sb-tx__info">
+                    <h3 class="sb-tx__merchant">Silpo Supermarket</h3>
+                    <p class="sb-tx__meta">Groceries &middot; Oct 14, 19:30 &middot; +2% Cashback</p>
+                  </div>
+                  <p class="sb-tx__amount sb-tx__amount--expense">-$64.20</p>
+                </article>
+              </li>
+              <li class="sb-tx-list__item">
+                <article class="sb-tx sb-tx--expense">
+                  <span class="sb-tx__icon" aria-hidden="true">&#8599;</span>
+                  <div class="sb-tx__info">
+                    <h3 class="sb-tx__merchant">JetBrains Subscription</h3>
+                    <p class="sb-tx__meta">Software &middot; Oct 12, 09:15 &middot; +5% Cashback</p>
+                  </div>
+                  <p class="sb-tx__amount sb-tx__amount--expense">-$24.90</p>
+                </article>
+              </li>
+            </ul>
+
+            <a href="./transactions.html" class="sb-btn sb-btn--secondary sb-btn--full sb-recent__mobile-all">
+              Show all transactions &rarr;
+            </a>
+          </section>
+
+          <aside class="sb-panel sb-analytics" aria-labelledby="analytics-heading">
+            <h2 id="analytics-heading" class="sb-panel__title">October Analytics</h2>
+            <p class="sb-analytics__summary" data-analytics-summary>
+              Spent: -$2,140.50 &middot; Income: +$4,950.00
+            </p>
+
+            <ul class="sb-analytics__list" data-analytics-bars aria-live="polite">
+              <li class="sb-analytics__item">
+                <div class="sb-analytics__row">
+                  <span class="sb-analytics__label">Electronics &amp; Tech &middot; 56%</span>
+                  <span class="sb-analytics__value">$1,199.00</span>
+                </div>
+                <progress class="sb-progress sb-progress--accent" value="56" max="100" aria-label="Electronics and Tech 56 percent">56%</progress>
+              </li>
+              <li class="sb-analytics__item">
+                <div class="sb-analytics__row">
+                  <span class="sb-analytics__label">Groceries &amp; Dining &middot; 24%</span>
+                  <span class="sb-analytics__value">$514.20</span>
+                </div>
+                <progress class="sb-progress sb-progress--success" value="24" max="100" aria-label="Groceries and Dining 24 percent">24%</progress>
+              </li>
+              <li class="sb-analytics__item">
+                <div class="sb-analytics__row">
+                  <span class="sb-analytics__label">Software &amp; SaaS &middot; 20%</span>
+                  <span class="sb-analytics__value">$427.30</span>
+                </div>
+                <progress class="sb-progress sb-progress--muted" value="20" max="100" aria-label="Software and SaaS 20 percent">20%</progress>
+              </li>
+            </ul>
+
+            <a href="./transactions.html" class="sb-btn sb-btn--secondary sb-btn--full">
+              Inspect Operations &rarr;
+            </a>
+          </aside>
+        </div>
+      </main>
+
+      <%- include('_footer.ejs') %>
+    </div>
+  </div>
+</body>
+</html>
