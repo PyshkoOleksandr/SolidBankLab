@@ -1,0 +1,74 @@
+<aside class="sb-sidebar" aria-label="Primary sidebar">
+  <a href="./index.html" class="sb-brand" aria-label="SolidBank home">
+    <img
+      src="./assets/logo.svg"
+      alt="SolidBank monumental columns emblem"
+      class="sb-brand__logo"
+      width="36"
+      height="36"
+    />
+    <span class="sb-brand__name">SolidBank</span>
+  </a>
+
+  <nav class="sb-nav" aria-label="Main navigation">
+    <ul class="sb-nav__list">
+      <li class="sb-nav__item">
+        <a
+          href="./index.html"
+          class="sb-nav__link<%= activePage === 'dashboard' ? ' sb-nav__link--active' : '' %>"
+          <%= activePage === 'dashboard' ? 'aria-current="page"' : '' %>
+        >
+          <span class="sb-nav__icon" aria-hidden="true">&#9672;</span>
+          <span class="sb-nav__label">Dashboard</span>
+        </a>
+      </li>
+      <li class="sb-nav__item">
+        <a
+          href="./transactions.html"
+          class="sb-nav__link<%= activePage === 'transactions' ? ' sb-nav__link--active' : '' %>"
+          <%= activePage === 'transactions' ? 'aria-current="page"' : '' %>
+        >
+          <span class="sb-nav__icon" aria-hidden="true">&#8645;</span>
+          <span class="sb-nav__label">Transactions</span>
+        </a>
+      </li>
+      <li class="sb-nav__item">
+        <a
+          href="./transfers.html"
+          class="sb-nav__link<%= activePage === 'transfers' ? ' sb-nav__link--active' : '' %>"
+          <%= activePage === 'transfers' ? 'aria-current="page"' : '' %>
+        >
+          <span class="sb-nav__icon" aria-hidden="true">&#8599;</span>
+          <span class="sb-nav__label">Transfers</span>
+        </a>
+      </li>
+      <li class="sb-nav__item">
+        <a
+          href="./settings.html"
+          class="sb-nav__link<%= activePage === 'settings' ? ' sb-nav__link--active' : '' %>"
+          <%= activePage === 'settings' ? 'aria-current="page"' : '' %>
+        >
+          <span class="sb-nav__icon" aria-hidden="true">&#9881;</span>
+          <span class="sb-nav__label">Settings</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <section class="sb-sidebar__security" aria-label="Account protection status">
+    <p class="sb-sidebar__perk">0% Fee P2P &amp; IBAN</p>
+    <p class="sb-sidebar__status">
+      <span class="sb-dot sb-dot--success" aria-hidden="true"></span>
+      <span>2FA &amp; Dynamic CVV</span>
+    </p>
+    <button
+      type="button"
+      class="sb-btn sb-btn--secondary sb-btn--full"
+      data-theme-toggle
+      aria-label="Toggle color theme"
+    >
+      <span class="sb-theme-icon" aria-hidden="true">&#9790;</span>
+      <span class="sb-theme-label">Dark</span>
+    </button>
+  </section>
+</aside>

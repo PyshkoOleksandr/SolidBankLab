@@ -1,0 +1,74 @@
+<header class="sb-topbar">
+  <div class="sb-topbar__mobile" aria-label="Mobile navigation header">
+    <% if (activePage === 'dashboard') { %>
+      <button
+        type="button"
+        class="sb-btn sb-btn--secondary sb-btn--sm"
+        data-theme-toggle
+        aria-label="Toggle color theme"
+      >
+        <span class="sb-theme-icon" aria-hidden="true">&#9790;</span>
+        <span class="sb-theme-label">Dark</span>
+      </button>
+      <a href="./index.html" class="sb-topbar__mobile-brand">
+        <img src="./assets/logo.svg" alt="SolidBank logo" width="28" height="28" />
+        <span>SolidBank</span>
+      </a>
+      <a href="./settings.html" class="sb-btn sb-btn--secondary sb-btn--sm" aria-label="Open Settings">
+        <span aria-hidden="true">&#9881;</span>
+        <span>Settings</span>
+      </a>
+    <% } else { %>
+      <a href="./index.html" class="sb-btn sb-btn--secondary sb-btn--sm">
+        <span aria-hidden="true">&larr;</span>
+        <span>Back</span>
+      </a>
+      <span class="sb-topbar__mobile-title"><%= mobileTitle %></span>
+      <% if (mobileActionHref) { %>
+        <a href="<%= mobileActionHref %>" class="sb-btn sb-btn--secondary sb-btn--sm">
+          <span><%= mobileActionLabel %></span>
+        </a>
+      <% } else { %>
+        <button
+          type="button"
+          class="sb-btn sb-btn--secondary sb-btn--sm"
+          data-theme-toggle
+          aria-label="Toggle color theme"
+        >
+          <span class="sb-theme-icon" aria-hidden="true">&#9790;</span>
+          <span class="sb-theme-label">Dark</span>
+        </button>
+      <% } %>
+    <% } %>
+  </div>
+
+  <div class="sb-topbar__desktop">
+    <div class="sb-topbar__heading">
+      <h1 class="sb-topbar__title"><%= heading %></h1>
+      <p class="sb-topbar__subtitle"><%= subtitle %></p>
+    </div>
+
+    <div class="sb-topbar__actions">
+      <a href="<%= primaryCtaHref %>" class="sb-btn sb-btn--secondary">
+        <span><%= primaryCtaLabel %></span>
+      </a>
+      <a href="./settings.html" class="sb-profile-chip" aria-label="Client profile: Oleksandr Pyshko">
+        <picture class="sb-profile-chip__picture">
+          <source
+            type="image/webp"
+            srcset="./assets/images/avatar-op-64.webp 1x, ./assets/images/avatar-op-128.webp 2x"
+          />
+          <img
+            src="./assets/images/avatar-op.png"
+            alt="Oleksandr Pyshko avatar"
+            class="sb-profile-chip__avatar"
+            width="28"
+            height="28"
+            decoding="async"
+          />
+        </picture>
+        <span class="sb-profile-chip__name" data-client-name>Oleksandr Pyshko</span>
+      </a>
+    </div>
+  </div>
+</header>
