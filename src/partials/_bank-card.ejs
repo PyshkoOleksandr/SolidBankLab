@@ -1,0 +1,41 @@
+<article
+  class="sb-bank-card sb-bank-card--<%= variant %>"
+  data-card-id="<%= id %>"
+  itemscope
+  itemtype="https://schema.org/FinancialProduct"
+>
+  <meta itemprop="provider" content="SolidBank" />
+  <meta itemprop="category" content="<%= tierLabel %>" />
+  <picture class="sb-bank-card__bg" aria-hidden="true">
+    <source
+      type="image/webp"
+      srcset="./assets/images/card-<%= variant %>-mesh-480.webp 480w, ./assets/images/card-<%= variant %>-mesh-960.webp 960w"
+      sizes="(max-width: 767px) 328px, 340px"
+    />
+    <img
+      src="./assets/images/card-<%= variant %>-mesh.png"
+      alt=""
+      width="480"
+      height="280"
+      decoding="async"
+    />
+  </picture>
+
+  <div class="sb-bank-card__top">
+    <span class="sb-badge sb-badge--<%= badgeVariant %>" itemprop="name"><%= badgeText %></span>
+    <span class="sb-bank-card__holder"><%= holder %></span>
+  </div>
+
+  <p
+    class="sb-bank-card__balance"
+    itemprop="amount"
+    itemscope
+    itemtype="https://schema.org/MonetaryAmount"
+  >
+    <meta itemprop="currency" content="<%= currency %>" />
+    <meta itemprop="value" content="<%= numericBalance %>" />
+    <span><%= formattedBalance %></span>
+  </p>
+
+  <p class="sb-bank-card__meta" itemprop="description"><%= maskedNumber %> &middot; <%= network %></p>
+</article>

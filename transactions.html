@@ -95,56 +95,11 @@
             <div class="sb-feedback" data-tx-feedback role="status" aria-live="polite"></div>
 
             <ul class="sb-tx-list" data-tx-list aria-live="polite">
-              <li class="sb-tx-list__item">
-                <article class="sb-tx sb-tx--expense sb-tx--selected" data-tx-id="1">
-                  <span class="sb-tx__icon" aria-hidden="true">&#8599;</span>
-                  <div class="sb-tx__info">
-                    <h3 class="sb-tx__merchant">Apple Store Kyiv</h3>
-                    <p class="sb-tx__meta">Electronics &middot; Today, 14:20 &middot; Card &bull;&bull; 4829</p>
-                  </div>
-                  <p class="sb-tx__amount sb-tx__amount--expense">-$1,199.00</p>
-                </article>
-              </li>
-              <li class="sb-tx-list__item">
-                <article class="sb-tx sb-tx--income" data-tx-id="2">
-                  <span class="sb-tx__icon sb-tx__icon--income" aria-hidden="true">&#8601;</span>
-                  <div class="sb-tx__info">
-                    <h3 class="sb-tx__merchant">IT Consulting Payout &middot; IBAN</h3>
-                    <p class="sb-tx__meta">Salary &middot; Oct 15, 10:05 &middot; Zero Fee</p>
-                  </div>
-                  <p class="sb-tx__amount sb-tx__amount--income">+$3,450.00</p>
-                </article>
-              </li>
-              <li class="sb-tx-list__item">
-                <article class="sb-tx sb-tx--expense" data-tx-id="3">
-                  <span class="sb-tx__icon" aria-hidden="true">&#8599;</span>
-                  <div class="sb-tx__info">
-                    <h3 class="sb-tx__merchant">Silpo Supermarket</h3>
-                    <p class="sb-tx__meta">Groceries &middot; Oct 14, 19:30 &middot; +2% Cashback</p>
-                  </div>
-                  <p class="sb-tx__amount sb-tx__amount--expense">-$64.20</p>
-                </article>
-              </li>
-              <li class="sb-tx-list__item">
-                <article class="sb-tx sb-tx--expense" data-tx-id="4">
-                  <span class="sb-tx__icon" aria-hidden="true">&#8599;</span>
-                  <div class="sb-tx__info">
-                    <h3 class="sb-tx__merchant">JetBrains IDE Subscription</h3>
-                    <p class="sb-tx__meta">Software &middot; Oct 12, 09:15 &middot; +5% Cashback</p>
-                  </div>
-                  <p class="sb-tx__amount sb-tx__amount--expense">-$24.90</p>
-                </article>
-              </li>
-              <li class="sb-tx-list__item">
-                <article class="sb-tx sb-tx--income" data-tx-id="5">
-                  <span class="sb-tx__icon sb-tx__icon--income" aria-hidden="true">&#8601;</span>
-                  <div class="sb-tx__info">
-                    <h3 class="sb-tx__merchant">Maria S. &middot; Card Transfer</h3>
-                    <p class="sb-tx__meta">Top Up &middot; Oct 10, 17:40 &middot; Instant</p>
-                  </div>
-                  <p class="sb-tx__amount sb-tx__amount--income">+$180.00</p>
-                </article>
-              </li>
+              <%- include('_transaction-item.ejs', { id: 1, type: 'expense', selected: true, merchant: 'Apple Store Kyiv', meta: 'Electronics · Today, 14:20 · Card •• 4829', numericAmount: '-1199.00', formattedAmount: '-$1,199.00' }) %>
+              <%- include('_transaction-item.ejs', { id: 2, type: 'income', selected: false, merchant: 'IT Consulting Payout · IBAN', meta: 'Salary · Oct 15, 10:05 · Zero Fee', numericAmount: '3450.00', formattedAmount: '+$3,450.00' }) %>
+              <%- include('_transaction-item.ejs', { id: 3, type: 'expense', selected: false, merchant: 'Silpo Supermarket', meta: 'Groceries · Oct 14, 19:30 · +2% Cashback', numericAmount: '-64.20', formattedAmount: '-$64.20' }) %>
+              <%- include('_transaction-item.ejs', { id: 4, type: 'expense', selected: false, merchant: 'JetBrains IDE Subscription', meta: 'Software · Oct 12, 09:15 · +5% Cashback', numericAmount: '-24.90', formattedAmount: '-$24.90' }) %>
+              <%- include('_transaction-item.ejs', { id: 5, type: 'income', selected: false, merchant: 'Maria S. · Card Transfer', meta: 'Top Up · Oct 10, 17:40 · Instant', numericAmount: '180.00', formattedAmount: '+$180.00' }) %>
             </ul>
 
             <nav class="sb-pagination" aria-label="Transactions pagination" data-tx-pagination>

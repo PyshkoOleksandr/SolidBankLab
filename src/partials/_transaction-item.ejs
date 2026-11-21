@@ -1,0 +1,27 @@
+<li class="sb-tx-list__item">
+  <article
+    class="sb-tx sb-tx--<%= type %><%= selected ? ' sb-tx--selected' : '' %>"
+    data-tx-id="<%= id %>"
+    itemscope
+    itemtype="https://schema.org/TransferAction"
+  >
+    <span
+      class="sb-tx__icon<%= type === 'income' ? ' sb-tx__icon--income' : '' %>"
+      aria-hidden="true"
+    ><%- type === 'income' ? '&#8601;' : '&#8599;' %></span>
+    <div class="sb-tx__info">
+      <h3 class="sb-tx__merchant" itemprop="name"><%= merchant %></h3>
+      <p class="sb-tx__meta" itemprop="description"><%= meta %></p>
+    </div>
+    <p
+      class="sb-tx__amount sb-tx__amount--<%= type %>"
+      itemprop="amount"
+      itemscope
+      itemtype="https://schema.org/MonetaryAmount"
+    >
+      <meta itemprop="currency" content="USD" />
+      <meta itemprop="value" content="<%= numericAmount %>" />
+      <span><%= formattedAmount %></span>
+    </p>
+  </article>
+</li>

@@ -52,51 +52,33 @@
           </div>
 
           <div class="sb-dashboard__cards-grid" data-cards-container aria-live="polite">
-            <article class="sb-bank-card sb-bank-card--black" data-card-id="1">
-              <picture class="sb-bank-card__bg" aria-hidden="true">
-                <source
-                  type="image/webp"
-                  srcset="./assets/images/card-black-mesh-480.webp 480w, ./assets/images/card-black-mesh-960.webp 960w"
-                  sizes="(max-width: 767px) 328px, 340px"
-                />
-                <img
-                  src="./assets/images/card-black-mesh.png"
-                  alt=""
-                  width="480"
-                  height="280"
-                  decoding="async"
-                />
-              </picture>
-              <div class="sb-bank-card__top">
-                <span class="sb-badge sb-badge--accent">BLACK &middot; USD</span>
-                <span class="sb-bank-card__holder">OLEKSANDR PYSHKO</span>
-              </div>
-              <p class="sb-bank-card__balance">$14,850.40</p>
-              <p class="sb-bank-card__meta">4441 &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4829 &middot; VISA Platinum</p>
-            </article>
+            <%- include('_bank-card.ejs', {
+              id: 1,
+              variant: 'black',
+              badgeVariant: 'accent',
+              badgeText: 'BLACK · USD',
+              tierLabel: 'Black Platinum USD Debit Card',
+              holder: 'OLEKSANDR PYSHKO',
+              currency: 'USD',
+              numericBalance: '14850.40',
+              formattedBalance: '$14,850.40',
+              maskedNumber: '4441 •••• •••• 4829',
+              network: 'VISA Platinum'
+            }) %>
 
-            <article class="sb-bank-card sb-bank-card--white" data-card-id="2">
-              <picture class="sb-bank-card__bg" aria-hidden="true">
-                <source
-                  type="image/webp"
-                  srcset="./assets/images/card-white-mesh-480.webp 480w, ./assets/images/card-white-mesh-960.webp 960w"
-                  sizes="(max-width: 767px) 328px, 340px"
-                />
-                <img
-                  src="./assets/images/card-white-mesh.png"
-                  alt=""
-                  width="480"
-                  height="280"
-                  decoding="async"
-                />
-              </picture>
-              <div class="sb-bank-card__top">
-                <span class="sb-badge sb-badge--dark">WHITE &middot; EUR</span>
-                <span class="sb-bank-card__holder">OLEKSANDR PYSHKO</span>
-              </div>
-              <p class="sb-bank-card__balance">&euro;4,210.00</p>
-              <p class="sb-bank-card__meta">5375 &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 9104 &middot; Mastercard World</p>
-            </article>
+            <%- include('_bank-card.ejs', {
+              id: 2,
+              variant: 'white',
+              badgeVariant: 'dark',
+              badgeText: 'WHITE · EUR',
+              tierLabel: 'White World EUR Debit Card',
+              holder: 'OLEKSANDR PYSHKO',
+              currency: 'EUR',
+              numericBalance: '4210.00',
+              formattedBalance: '€4,210.00',
+              maskedNumber: '5375 •••• •••• 9104',
+              network: 'Mastercard World'
+            }) %>
 
             <article class="sb-panel sb-cashback-card" aria-labelledby="cashback-heading">
               <div class="sb-cashback-card__info">
@@ -155,46 +137,10 @@
             </div>
 
             <ul class="sb-tx-list" data-recent-transactions aria-live="polite">
-              <li class="sb-tx-list__item">
-                <article class="sb-tx sb-tx--expense">
-                  <span class="sb-tx__icon" aria-hidden="true">&#8599;</span>
-                  <div class="sb-tx__info">
-                    <h3 class="sb-tx__merchant">Apple Store Kyiv</h3>
-                    <p class="sb-tx__meta">Electronics &middot; Today, 14:20 &middot; +2% Cashback</p>
-                  </div>
-                  <p class="sb-tx__amount sb-tx__amount--expense">-$1,199.00</p>
-                </article>
-              </li>
-              <li class="sb-tx-list__item">
-                <article class="sb-tx sb-tx--income">
-                  <span class="sb-tx__icon sb-tx__icon--income" aria-hidden="true">&#8601;</span>
-                  <div class="sb-tx__info">
-                    <h3 class="sb-tx__merchant">IT Consulting Payout &middot; IBAN</h3>
-                    <p class="sb-tx__meta">Salary &middot; Oct 15, 10:05 &middot; Zero Fee</p>
-                  </div>
-                  <p class="sb-tx__amount sb-tx__amount--income">+$3,450.00</p>
-                </article>
-              </li>
-              <li class="sb-tx-list__item">
-                <article class="sb-tx sb-tx--expense">
-                  <span class="sb-tx__icon" aria-hidden="true">&#8599;</span>
-                  <div class="sb-tx__info">
-                    <h3 class="sb-tx__merchant">Silpo Supermarket</h3>
-                    <p class="sb-tx__meta">Groceries &middot; Oct 14, 19:30 &middot; +2% Cashback</p>
-                  </div>
-                  <p class="sb-tx__amount sb-tx__amount--expense">-$64.20</p>
-                </article>
-              </li>
-              <li class="sb-tx-list__item">
-                <article class="sb-tx sb-tx--expense">
-                  <span class="sb-tx__icon" aria-hidden="true">&#8599;</span>
-                  <div class="sb-tx__info">
-                    <h3 class="sb-tx__merchant">JetBrains Subscription</h3>
-                    <p class="sb-tx__meta">Software &middot; Oct 12, 09:15 &middot; +5% Cashback</p>
-                  </div>
-                  <p class="sb-tx__amount sb-tx__amount--expense">-$24.90</p>
-                </article>
-              </li>
+              <%- include('_transaction-item.ejs', { id: 1, type: 'expense', selected: false, merchant: 'Apple Store Kyiv', meta: 'Electronics · Today, 14:20 · +2% Cashback', numericAmount: '-1199.00', formattedAmount: '-$1,199.00' }) %>
+              <%- include('_transaction-item.ejs', { id: 2, type: 'income', selected: false, merchant: 'IT Consulting Payout · IBAN', meta: 'Salary · Oct 15, 10:05 · Zero Fee', numericAmount: '3450.00', formattedAmount: '+$3,450.00' }) %>
+              <%- include('_transaction-item.ejs', { id: 3, type: 'expense', selected: false, merchant: 'Silpo Supermarket', meta: 'Groceries · Oct 14, 19:30 · +2% Cashback', numericAmount: '-64.20', formattedAmount: '-$64.20' }) %>
+              <%- include('_transaction-item.ejs', { id: 4, type: 'expense', selected: false, merchant: 'JetBrains Subscription', meta: 'Software · Oct 12, 09:15 · +5% Cashback', numericAmount: '-24.90', formattedAmount: '-$24.90' }) %>
             </ul>
 
             <a href="./transactions.html" class="sb-btn sb-btn--secondary sb-btn--full sb-recent__mobile-all">
