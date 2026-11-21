@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include('_head.ejs', {
+    pageTitle: 'Settings',
+    pageDescription: 'SolidBank Settings, Security & Appearance — switch System, Light and Dark themes, update profile and configure daily spending limits.'
+  }) %>
+</head>
+<body class="sb-body" data-page="settings">
+  <a class="sb-skip-link u-visually-hidden" href="#main-content">Skip to main content</a>
+
+  <div class="sb-shell">
+    <%- include('_sidebar.ejs', { activePage: 'settings' }) %>
+
+    <div class="sb-shell__content">
+      <%- include('_topbar.ejs', {
+        activePage: 'settings',
+        heading: 'Settings, Security & Appearance',
+        subtitle: 'Switch between System, Light & Dark themes and configure card security',
+        primaryCtaHref: './index.html',
+        primaryCtaLabel: '← Back to Overview',
+        mobileTitle: 'Settings',
+        mobileActionHref: '',
+        mobileActionLabel: ''
+      }) %>
+
+      <main id="main-content" class="sb-main sb-settings">
+        <div class="sb-settings__grid">
+          <section class="sb-panel sb-settings__column" aria-labelledby="appearance-heading">
+            <div class="sb-settings__section">
+              <h2 id="appearance-heading" class="sb-panel__title">Appearance</h2>
+              <p class="sb-settings__desc">Automatically syncs with your device theme or choose manually:</p>
+              <div class="sb-theme-switcher" role="group" aria-label="Color theme preference">
+                <button type="button" class="sb-btn sb-btn--secondary" data-theme-choice="system" aria-pressed="true">
+                  System
+                </button>
+                <button type="button" class="sb-btn sb-btn--secondary" data-theme-choice="light" aria-pressed="false">
+                  <span aria-hidden="true">&#9728;</span>
+                  <span>Light</span>
+                </button>
+                <button type="button" class="sb-btn sb-btn--secondary" data-theme-choice="dark" aria-pressed="false">
+                  <span aria-hidden="true">&#9790;</span>
+                  <span>Dark</span>
+                </button>
+              </div>
+            </div>
+
+            <form class="sb-form sb-settings__section" data-profile-form novalidate>
+              <fieldset class="sb-form__group">
+                <legend class="sb-form__legend">Personal Details</legend>
+
+                <div class="sb-field">
+                  <label for="client-name" class="sb-field__label">Client Full Name</label>
+                  <input
+                    id="client-name"
+                    name="fullName"
+                    type="text"
+                    class="sb-input"
+                    value="Oleksandr Pyshko"
+                    required
+                    minlength="2"
+                    maxlength="80"
+                    aria-describedby="client-name-hint client-name-error"
+                    data-settings-name
+                  />
+                  <p id="client-name-hint" class="sb-field__hint">Verified via Diia</p>
+                  <p id="client-name-error" class="sb-field__error" role="alert" data-error-for="fullName"></p>
+                </div>
+
+                <div class="sb-field">
+                  <label for="client-email" class="sb-field__label">Email &amp; Push Receipts</label>
+                  <input
+                    id="client-email"
+                    name="email"
+                    type="email"
+                    class="sb-input"
+                    value="oleksandr.pyshko@solidbank.io"
+                    required
+                    maxlength="120"
+                    aria-describedby="client-email-hint client-email-error"
+                    data-settings-email
+                  />
+                  <p id="client-email-hint" class="sb-field__hint">Instant notifications active</p>
+                  <p id="client-email-error" class="sb-field__error" role="alert" data-error-for="email"></p>
+                </div>
+
+                <div class="sb-form__actions">
+                  <button type="submit" class="sb-btn sb-btn--secondary">Update Personal Details</button>
+                </div>
+              </fieldset>
+            </form>
+          </section>
+
+          <section class="sb-panel sb-settings__column" aria-labelledby="security-heading">
+            <h2 id="security-heading" class="sb-panel__title">Card Security &amp; Spending Limits</h2>
+
+            <figure class="sb-security-banner">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="./assets/images/security-shield-360.webp 360w, ./assets/images/security-shield-720.webp 720w"
+                  sizes="(max-width: 767px) 328px, 480px"
+                />
+                <img
+                  src="./assets/images/security-shield.png"
+                  alt="SolidBank 2FA and Dynamic CVV shield protection"
+                  class="sb-security-banner__img"
+                  width="360"
+                  height="140"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+              <figcaption class="sb-security-banner__caption">
+                3D-Secure 2.2 &middot; Real-time anti-fraud telemetry active
+              </figcaption>
+            </figure>
+
+            <form class="sb-form" data-security-form novalidate>
+              <fieldset class="sb-form__group">
+                <legend class="u-visually-hidden">Spending limit and CVV security</legend>
+
+                <div class="sb-field">
+                  <label for="daily-limit" class="sb-field__label">Daily Internet Payment Limit &middot; USD</label>
+                  <input
+                    id="daily-limit"
+                    name="dailyLimit"
+                    type="number"
+                    class="sb-input"
+                    value="2500"
+                    required
+                    min="100"
+                    max="25000"
+                    step="50"
+                    aria-describedby="daily-limit-hint daily-limit-error"
+                    data-settings-limit
+                  />
+                  <p id="daily-limit-hint" class="sb-field__hint">Protects online card transactions ($100 &ndash; $25,000 / day)</p>
+                  <p id="daily-limit-error" class="sb-field__error" role="alert" data-error-for="dailyLimit"></p>
+                </div>
+
+                <div class="sb-field">
+                  <label for="dynamic-cvv" class="sb-field__label">Dynamic CVV Protection</label>
+                  <select id="dynamic-cvv" name="dynamicCvv" class="sb-input sb-select" data-settings-cvv>
+                    <option value="true" selected>Rotates every 60 minutes &middot; Active</option>
+                    <option value="false">Static printed CVV &middot; Standard</option>
+                  </select>
+                  <p class="sb-field__hint">Anti-fraud card security</p>
+                </div>
+              </fieldset>
+
+              <div class="sb-form__status" role="status" aria-live="polite" data-settings-status></div>
+
+              <div class="sb-form__actions">
+                <button type="submit" class="sb-btn sb-btn--primary" data-save-security>
+                  Save Security Settings
+                </button>
+                <button
+                  type="button"
+                  class="sb-btn sb-btn--secondary"
+                  data-freeze-card
+                  aria-pressed="false"
+                >
+                  Freeze Card
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <section class="sb-panel sb-tariffs" aria-labelledby="tariffs-heading">
+          <h2 id="tariffs-heading" class="sb-panel__title">Account Tariffs &amp; Limits Schedule</h2>
+          <div class="sb-table-wrap">
+            <table class="sb-table">
+              <caption class="u-visually-hidden">SolidBank Black Platinum USD and White World EUR fee and limit schedule</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Operation Type</th>
+                  <th scope="col">Black Platinum (USD)</th>
+                  <th scope="col">White World (EUR)</th>
+                  <th scope="col">Processing Speed</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">P2P SolidBank Transfer</th>
+                  <td>0% fee</td>
+                  <td>0% fee</td>
+                  <td>Instant</td>
+                </tr>
+                <tr>
+                  <th scope="row">IBAN Wire Payment</th>
+                  <td>0% fee</td>
+                  <td>0% fee</td>
+                  <td>Up to 5 min</td>
+                </tr>
+                <tr>
+                  <th scope="row">Electronics Cashback</th>
+                  <td>2% monthly</td>
+                  <td>2% monthly</td>
+                  <td>Real-time accrual</td>
+                </tr>
+                <tr>
+                  <th scope="row">Cinema &amp; Software Cashback</th>
+                  <td>5% monthly</td>
+                  <td>5% monthly</td>
+                  <td>Real-time accrual</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <%- include('_footer.ejs') %>
+    </div>
+  </div>
+</body>
+</html>

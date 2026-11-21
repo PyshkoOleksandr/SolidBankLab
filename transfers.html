@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include('_head.ejs', {
+    pageTitle: 'Transfers',
+    pageDescription: 'SolidBank Money Transfers & IBAN — instant 0% fee P2P card and IBAN transfers with live limit validation.'
+  }) %>
+</head>
+<body class="sb-body" data-page="transfers">
+  <a class="sb-skip-link u-visually-hidden" href="#main-content">Skip to main content</a>
+
+  <div class="sb-shell">
+    <%- include('_sidebar.ejs', { activePage: 'transfers' }) %>
+
+    <div class="sb-shell__content">
+      <%- include('_topbar.ejs', {
+        activePage: 'transfers',
+        heading: 'Money Transfers & IBAN',
+        subtitle: 'Instant 0% fee transfers across SolidBank cards and Ukrainian IBAN accounts',
+        primaryCtaHref: './index.html',
+        primaryCtaLabel: '← Back to Overview',
+        mobileTitle: 'Send Money',
+        mobileActionHref: './transactions.html',
+        mobileActionLabel: 'History →'
+      }) %>
+
+      <main id="main-content" class="sb-main sb-transfers">
+        <div class="sb-transfers__layout">
+          <section class="sb-panel sb-transfers__form-panel" aria-labelledby="transfer-form-heading">
+            <h2 id="transfer-form-heading" class="u-visually-hidden">Instant Card and IBAN Transfer Form</h2>
+
+            <form class="sb-form" data-transfer-form novalidate>
+              <fieldset class="sb-form__group">
+                <legend class="sb-form__legend">1. Source Account &amp; Recipient Details</legend>
+
+                <div class="sb-field">
+                  <label for="source-card" class="sb-field__label">From Source Account</label>
+                  <select
+                    id="source-card"
+                    name="sourceCardId"
+                    class="sb-input sb-select"
+                    required
+                    aria-describedby="source-card-hint"
+                    data-source-card
+                  >
+                    <option value="1">SolidBank Black Platinum &bull;&bull; 4829 &mdash; $14,850.40</option>
+                    <option value="2">SolidBank White World &bull;&bull; 9104 &mdash; &euro;4,210.00</option>
+                  </select>
+                  <p id="source-card-hint" class="sb-field__hint">Instant settlement &middot; 0% commission</p>
+                </div>
+
+                <div class="sb-field">
+                  <label for="recipient-account" class="sb-field__label">Recipient Card Number or IBAN</label>
+                  <input
+                    id="recipient-account"
+                    name="recipientAccount"
+                    type="text"
+                    class="sb-input"
+                    placeholder="4441 1144 8892 3104 or UA213223130000026007233566001"
+                    required
+                    minlength="16"
+                    maxlength="34"
+                    pattern="^(\d{4}\s?\d{4}\s?\d{4}\s?\d{4}|UA\d{27})$"
+                    autocomplete="off"
+                    aria-describedby="recipient-account-hint recipient-account-error"
+                    data-recipient-input
+                  />
+                  <p id="recipient-account-hint" class="sb-field__hint" data-recipient-hint>
+                    Enter 16-digit card number or 29-character UA IBAN
+                  </p>
+                  <p id="recipient-account-error" class="sb-field__error" role="alert" data-error-for="recipientAccount"></p>
+                </div>
+
+                <div class="sb-field">
+                  <label for="recipient-name" class="sb-field__label">Recipient Name</label>
+                  <input
+                    id="recipient-name"
+                    name="recipientName"
+                    type="text"
+                    class="sb-input"
+                    placeholder="Dmytro M."
+                    required
+                    minlength="2"
+                    maxlength="60"
+                    aria-describedby="recipient-name-error"
+                    data-recipient-name
+                  />
+                  <p id="recipient-name-error" class="sb-field__error" role="alert" data-error-for="recipientName"></p>
+                </div>
+              </fieldset>
+
+              <fieldset class="sb-form__group">
+                <legend class="sb-form__legend">2. Transfer Amount &amp; Comment</legend>
+
+                <div class="sb-field">
+                  <label for="transfer-amount" class="sb-field__label">Transfer Amount &middot; USD</label>
+                  <input
+                    id="transfer-amount"
+                    name="amount"
+                    type="number"
+                    class="sb-input"
+                    placeholder="250.00"
+                    required
+                    min="1"
+                    max="10000"
+                    step="0.01"
+                    aria-describedby="transfer-amount-hint transfer-amount-error"
+                    data-amount-input
+                  />
+                  <p id="transfer-amount-hint" class="sb-field__hint" data-amount-hint>
+                    Fee: $0.00 &middot; Daily internet limit: $2,500.00
+                  </p>
+                  <p id="transfer-amount-error" class="sb-field__error" role="alert" data-error-for="amount"></p>
+                </div>
+
+                <div class="sb-field">
+                  <label for="transfer-comment" class="sb-field__label">Payment Comment</label>
+                  <input
+                    id="transfer-comment"
+                    name="comment"
+                    type="text"
+                    class="sb-input"
+                    placeholder="For project design & coffee"
+                    maxlength="120"
+                    aria-describedby="transfer-comment-hint"
+                    data-comment-input
+                  />
+                  <p id="transfer-comment-hint" class="sb-field__hint">Visible in recipient statement (max 120 chars)</p>
+                </div>
+              </fieldset>
+
+              <div class="sb-form__status" role="status" aria-live="polite" data-transfer-status></div>
+
+              <div class="sb-form__actions">
+                <button type="submit" class="sb-btn sb-btn--primary" data-transfer-submit>
+                  <span aria-hidden="true">&#8599;</span>
+                  <span data-submit-label>Send Now</span>
+                </button>
+                <button type="button" class="sb-btn sb-btn--secondary" data-save-template>
+                  Save as Template
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <aside class="sb-panel sb-transfers__aside" aria-label="Recipients and limit information">
+            <section class="sb-transfers__block" aria-labelledby="recipients-heading">
+              <h2 id="recipients-heading" class="sb-panel__title">Recent Recipients</h2>
+              <ul class="sb-recipients-list" data-recipients-list aria-live="polite">
+                <li class="sb-recipients-list__item">
+                  <button
+                    type="button"
+                    class="sb-recipient-btn"
+                    data-recipient-pick
+                    data-account="4441 1144 8892 3104"
+                    data-name="Dmytro M."
+                  >
+                    Dmytro M. &mdash; SolidBank &bull;&bull; 3104
+                  </button>
+                </li>
+                <li class="sb-recipients-list__item">
+                  <button
+                    type="button"
+                    class="sb-recipient-btn"
+                    data-recipient-pick
+                    data-account="5375 4112 9048 7712"
+                    data-name="Anna K."
+                  >
+                    Anna K. &mdash; Card &bull;&bull; 7712
+                  </button>
+                </li>
+                <li class="sb-recipients-list__item">
+                  <button
+                    type="button"
+                    class="sb-recipient-btn"
+                    data-recipient-pick
+                    data-account="5375 8820 3311 9104"
+                    data-name="EUR Vault"
+                  >
+                    EUR Vault &mdash; SolidBank &bull;&bull; 9104
+                  </button>
+                </li>
+              </ul>
+            </section>
+
+            <section class="sb-transfers__block" aria-labelledby="templates-heading">
+              <h2 id="templates-heading" class="sb-panel__title">Saved Templates</h2>
+              <ul class="sb-recipients-list" data-templates-list aria-live="polite">
+                <li class="sb-recipients-list__empty">No saved templates yet.</li>
+              </ul>
+            </section>
+
+            <section class="sb-transfers__block sb-limit-box" aria-labelledby="limit-info-heading">
+              <h2 id="limit-info-heading" class="sb-panel__title">Daily Transfer Limit</h2>
+              <p class="sb-limit-box__value" data-current-limit>$2,500.00 / day</p>
+              <p class="sb-limit-box__note">
+                Transfers above your active daily internet limit are blocked automatically for anti-fraud protection.
+              </p>
+              <a href="./settings.html" class="sb-btn sb-btn--ghost sb-btn--sm">
+                <span aria-hidden="true">&#9881;</span>
+                <span>Change Limit in Settings &rarr;</span>
+              </a>
+            </section>
+          </aside>
+        </div>
+      </main>
+
+      <%- include('_footer.ejs') %>
+    </div>
+  </div>
+</body>
+</html>
