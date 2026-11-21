@@ -13,8 +13,10 @@ SolidBank is a responsive personal neobank client cabinet built progressively ac
 
 ## Tech Stack
 - **Bundler:** Vite (Multi-Page Application, no TypeScript)
-- **Templating:** EJS (build-time partials)
-- **Linting:** ESLint (Flat Config)
+- **Templating:** EJS (build-time partials in `src/partials/`)
+- **Structured Data & i18n:** Schema.org Microdata (`FinancialService`, `FinancialProduct`, `TransferAction`) + `data-i18n*` attributes
+- **Responsive Media:** `<picture>` with WebP `srcset` and PNG/SVG fallbacks
+- **Linting:** ESLint 9 (Flat Config)
 
 ## Getting Started
 ```bash

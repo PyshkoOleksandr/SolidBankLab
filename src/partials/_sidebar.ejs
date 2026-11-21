@@ -20,7 +20,7 @@
           <%= activePage === 'dashboard' ? 'aria-current="page"' : '' %>
         >
           <span class="sb-nav__icon" aria-hidden="true">&#9672;</span>
-          <span class="sb-nav__label">Dashboard</span>
+          <span class="sb-nav__label" data-i18n="nav.dashboard">Dashboard</span>
         </a>
       </li>
       <li class="sb-nav__item">
@@ -30,7 +30,7 @@
           <%= activePage === 'transactions' ? 'aria-current="page"' : '' %>
         >
           <span class="sb-nav__icon" aria-hidden="true">&#8645;</span>
-          <span class="sb-nav__label">Transactions</span>
+          <span class="sb-nav__label" data-i18n="nav.transactions">Transactions</span>
         </a>
       </li>
       <li class="sb-nav__item">
@@ -40,7 +40,7 @@
           <%= activePage === 'transfers' ? 'aria-current="page"' : '' %>
         >
           <span class="sb-nav__icon" aria-hidden="true">&#8599;</span>
-          <span class="sb-nav__label">Transfers</span>
+          <span class="sb-nav__label" data-i18n="nav.transfers">Transfers</span>
         </a>
       </li>
       <li class="sb-nav__item">
@@ -50,26 +50,27 @@
           <%= activePage === 'settings' ? 'aria-current="page"' : '' %>
         >
           <span class="sb-nav__icon" aria-hidden="true">&#9881;</span>
-          <span class="sb-nav__label">Settings</span>
+          <span class="sb-nav__label" data-i18n="nav.settings">Settings</span>
         </a>
       </li>
     </ul>
   </nav>
 
   <section class="sb-sidebar__security" aria-label="Account protection status">
-    <p class="sb-sidebar__perk">0% Fee P2P &amp; IBAN</p>
+    <p class="sb-sidebar__perk" data-i18n="sidebar.perk">0% Fee P2P &amp; IBAN</p>
     <p class="sb-sidebar__status">
       <span class="sb-dot sb-dot--success" aria-hidden="true"></span>
-      <span>2FA &amp; Dynamic CVV</span>
+      <span data-i18n="sidebar.protection">2FA &amp; Dynamic CVV</span>
     </p>
     <button
       type="button"
       class="sb-btn sb-btn--secondary sb-btn--full"
       data-theme-toggle
+      data-i18n-aria="theme.toggle"
       aria-label="Toggle color theme"
     >
       <span class="sb-theme-icon" aria-hidden="true">&#9790;</span>
-      <span class="sb-theme-label">Dark</span>
+      <span class="sb-theme-label" data-i18n="theme.dark">Dark</span>
     </button>
   </section>
 </aside>

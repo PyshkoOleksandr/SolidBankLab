@@ -7,7 +7,7 @@
   }) %>
 </head>
 <body class="sb-body" data-page="transfers">
-  <a class="sb-skip-link u-visually-hidden" href="#main-content">Skip to main content</a>
+  <a class="sb-skip-link u-visually-hidden" href="#main-content" data-i18n="a11y.skipToContent">Skip to main content</a>
 
   <div class="sb-shell">
     <%- include('_sidebar.ejs', { activePage: 'transfers' }) %>
@@ -31,7 +31,7 @@
 
             <form class="sb-form" data-transfer-form novalidate>
               <fieldset class="sb-form__group">
-                <legend class="sb-form__legend">1. Source Account &amp; Recipient Details</legend>
+                <legend class="sb-form__legend" data-i18n="transfers.step1">1. Source Account &amp; Recipient Details</legend>
 
                 <div class="sb-field">
                   <label for="source-card" class="sb-field__label">From Source Account</label>
@@ -90,7 +90,7 @@
               </fieldset>
 
               <fieldset class="sb-form__group">
-                <legend class="sb-form__legend">2. Transfer Amount &amp; Comment</legend>
+                <legend class="sb-form__legend" data-i18n="transfers.step2">2. Transfer Amount &amp; Comment</legend>
 
                 <div class="sb-field">
                   <label for="transfer-amount" class="sb-field__label">Transfer Amount &middot; USD</label>
@@ -145,7 +145,7 @@
 
           <aside class="sb-panel sb-transfers__aside" aria-label="Recipients and limit information">
             <section class="sb-transfers__block" aria-labelledby="recipients-heading">
-              <h2 id="recipients-heading" class="sb-panel__title">Recent Recipients</h2>
+              <h2 id="recipients-heading" class="sb-panel__title" data-i18n="transfers.recentRecipients">Recent Recipients</h2>
               <ul class="sb-recipients-list" data-recipients-list aria-live="polite">
                 <li class="sb-recipients-list__item">
                   <button

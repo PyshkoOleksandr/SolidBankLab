@@ -7,7 +7,7 @@
   }) %>
 </head>
 <body class="sb-body" data-page="dashboard">
-  <a class="sb-skip-link u-visually-hidden" href="#main-content">Skip to main content</a>
+  <a class="sb-skip-link u-visually-hidden" href="#main-content" data-i18n="a11y.skipToContent">Skip to main content</a>
 
   <div class="sb-shell">
     <%- include('_sidebar.ejs', { activePage: 'dashboard' }) %>
@@ -27,7 +27,7 @@
       <main id="main-content" class="sb-main sb-dashboard">
         <section class="sb-section sb-dashboard__cards" aria-labelledby="cards-heading">
           <div class="sb-section__header">
-            <h2 id="cards-heading" class="sb-section__title">
+            <h2 id="cards-heading" class="sb-section__title" data-i18n="dashboard.cardsTitle">
               My Cards &amp; Accounts (<span data-cards-count>2</span>)
             </h2>
             <div class="sb-carousel-controls" aria-label="Card switcher controls">
@@ -82,7 +82,7 @@
 
             <article class="sb-panel sb-cashback-card" aria-labelledby="cashback-heading">
               <div class="sb-cashback-card__info">
-                <h3 id="cashback-heading" class="sb-cashback-card__title">Cashback &amp; Savings Jar</h3>
+                <h3 id="cashback-heading" class="sb-cashback-card__title" data-i18n="dashboard.cashbackTitle">Cashback &amp; Savings Jar</h3>
                 <p class="sb-cashback-card__amount" data-cashback-amount>+$148.60</p>
                 <p class="sb-cashback-card__rates" data-cashback-rates>2% Electronics &middot; 5% Cinema</p>
               </div>
@@ -130,7 +130,7 @@
         <div class="sb-dashboard__lower">
           <section class="sb-panel sb-recent" aria-labelledby="recent-heading">
             <div class="sb-panel__header">
-              <h2 id="recent-heading" class="sb-panel__title">Recent Transactions</h2>
+              <h2 id="recent-heading" class="sb-panel__title" data-i18n="dashboard.recentTitle">Recent Transactions</h2>
               <a href="./transactions.html" class="sb-btn sb-btn--ghost sb-btn--sm">
                 See all <span data-total-tx-count>28</span> &rarr;
               </a>
@@ -149,7 +149,7 @@
           </section>
 
           <aside class="sb-panel sb-analytics" aria-labelledby="analytics-heading">
-            <h2 id="analytics-heading" class="sb-panel__title">October Analytics</h2>
+            <h2 id="analytics-heading" class="sb-panel__title" data-i18n="dashboard.analyticsTitle">October Analytics</h2>
             <p class="sb-analytics__summary" data-analytics-summary>
               Spent: -$2,140.50 &middot; Income: +$4,950.00
             </p>

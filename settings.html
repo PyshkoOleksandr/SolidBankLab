@@ -7,7 +7,7 @@
   }) %>
 </head>
 <body class="sb-body" data-page="settings">
-  <a class="sb-skip-link u-visually-hidden" href="#main-content">Skip to main content</a>
+  <a class="sb-skip-link u-visually-hidden" href="#main-content" data-i18n="a11y.skipToContent">Skip to main content</a>
 
   <div class="sb-shell">
     <%- include('_sidebar.ejs', { activePage: 'settings' }) %>
@@ -28,7 +28,7 @@
         <div class="sb-settings__grid">
           <section class="sb-panel sb-settings__column" aria-labelledby="appearance-heading">
             <div class="sb-settings__section">
-              <h2 id="appearance-heading" class="sb-panel__title">Appearance</h2>
+              <h2 id="appearance-heading" class="sb-panel__title" data-i18n="settings.appearance">Appearance</h2>
               <p class="sb-settings__desc">Automatically syncs with your device theme or choose manually:</p>
               <div class="sb-theme-switcher" role="group" aria-label="Color theme preference">
                 <button type="button" class="sb-btn sb-btn--secondary" data-theme-choice="system" aria-pressed="true">
@@ -47,7 +47,7 @@
 
             <form class="sb-form sb-settings__section" data-profile-form novalidate>
               <fieldset class="sb-form__group">
-                <legend class="sb-form__legend">Personal Details</legend>
+                <legend class="sb-form__legend" data-i18n="settings.personalDetails">Personal Details</legend>
 
                 <div class="sb-field">
                   <label for="client-name" class="sb-field__label">Client Full Name</label>
@@ -92,7 +92,7 @@
           </section>
 
           <section class="sb-panel sb-settings__column" aria-labelledby="security-heading">
-            <h2 id="security-heading" class="sb-panel__title">Card Security &amp; Spending Limits</h2>
+            <h2 id="security-heading" class="sb-panel__title" data-i18n="settings.securityLimits">Card Security &amp; Spending Limits</h2>
 
             <figure class="sb-security-banner">
               <picture>
@@ -169,7 +169,7 @@
         </div>
 
         <section class="sb-panel sb-tariffs" aria-labelledby="tariffs-heading">
-          <h2 id="tariffs-heading" class="sb-panel__title">Account Tariffs &amp; Limits Schedule</h2>
+          <h2 id="tariffs-heading" class="sb-panel__title" data-i18n="settings.tariffsTitle">Account Tariffs &amp; Limits Schedule</h2>
           <div class="sb-table-wrap">
             <table class="sb-table">
               <caption class="u-visually-hidden">SolidBank Black Platinum USD and White World EUR fee and limit schedule</caption>
