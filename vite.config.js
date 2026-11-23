@@ -42,6 +42,13 @@ export default defineConfig({
   base: "./",
   root: ".",
   plugins: [solidBankEjsPlugin()],
+  css: {
+    preprocessorOptions: {
+      scss: {
+        api: "modern-compiler"
+      }
+    }
+  },
   server: {
     port: 5173,
     open: false
