@@ -1,0 +1,41 @@
+@use "../abstracts" as *;
+
+.sb-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: space(4);
+}
+
+.sb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: rem(14);
+
+  th,
+  td {
+    padding: space(3) space(4);
+    text-align: left;
+    border-bottom: 1px solid var(--sb-border);
+  }
+
+  thead th {
+    font-size: rem(13);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--sb-text-muted);
+    background-color: var(--sb-surface-subtle);
+  }
+
+  tbody th {
+    font-weight: 600;
+    color: var(--sb-text);
+  }
+
+  tbody tr:last-child {
+    th,
+    td {
+      border-bottom: 0;
+    }
+  }
+}

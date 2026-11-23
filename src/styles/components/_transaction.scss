@@ -1,0 +1,113 @@
+@use "../abstracts" as *;
+
+.sb-tx-list {
+  @include flex(stretch, flex-start, space(3), column);
+}
+
+.sb-tx {
+  @include flex(center, flex-start, space(3));
+  padding: space(3) space(4);
+  background-color: var(--sb-surface);
+  border: 1px solid var(--sb-border);
+  border-radius: $sb-radius-md;
+  transition: border-color $sb-duration-fast $sb-ease-standard,
+    background-color $sb-duration-fast $sb-ease-standard,
+    transform $sb-duration-fast $sb-ease-standard;
+
+  &:hover {
+    border-color: var(--sb-accent);
+    background-color: var(--sb-surface-subtle);
+  }
+
+  &--clickable {
+    cursor: pointer;
+  }
+
+  &--selected {
+    border-color: var(--sb-accent);
+    background-color: var(--sb-accent-soft);
+  }
+
+  &__icon {
+    @include flex(center, center);
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: $sb-radius-md;
+    background-color: var(--sb-control);
+    border: 1px solid var(--sb-border);
+    color: var(--sb-text);
+    font-size: rem(18);
+    font-weight: 700;
+
+    &--income {
+      background-color: $sb-light-success;
+      border-color: $sb-light-success;
+      color: #ffffff;
+    }
+  }
+
+  &__info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__merchant {
+    @include truncate;
+    font-size: rem(15);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--sb-text);
+  }
+
+  &__meta {
+    @include truncate;
+    @include typography(caption);
+    color: var(--sb-text-muted);
+    margin-top: 2px;
+  }
+
+  &__right {
+    @include flex(center, flex-end, space(2));
+    flex-shrink: 0;
+  }
+
+  &__amount {
+    font-size: rem(15);
+    font-weight: 700;
+    white-space: nowrap;
+
+    &--income {
+      color: var(--sb-success);
+    }
+
+    &--expense {
+      color: var(--sb-text);
+    }
+  }
+
+  &__star {
+    @include flex(center, center);
+    @include focus-ring;
+    width: 36px;
+    height: 36px;
+    border-radius: $sb-radius-sm;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--sb-text-muted);
+    font-size: rem(18);
+    transition: color $sb-duration-fast $sb-ease-standard,
+      background-color $sb-duration-fast $sb-ease-standard,
+      transform $sb-duration-fast $sb-ease-standard;
+
+    &:hover {
+      background-color: var(--sb-control);
+      color: #eab308;
+    }
+
+    &[aria-pressed="true"] {
+      color: #eab308;
+      transform: scale(1.08);
+    }
+  }
+}

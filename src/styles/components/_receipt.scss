@@ -1,0 +1,51 @@
+@use "../abstracts" as *;
+
+.sb-receipt {
+  @include flex(stretch, flex-start, space(4), column);
+
+  &__header {
+    @include flex-between(space(2));
+  }
+
+  &__amount {
+    font-size: rem(32);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+
+    &--income {
+      color: var(--sb-success);
+    }
+
+    &--expense {
+      color: var(--sb-text);
+    }
+  }
+
+  &__details {
+    @include flex(stretch, flex-start, space(3), column);
+    padding-block: space(3);
+    border-top: 1px solid var(--sb-border);
+    border-bottom: 1px solid var(--sb-border);
+  }
+
+  &__row {
+    @include flex-between(space(3));
+    font-size: rem(14);
+
+    dt {
+      color: var(--sb-text-muted);
+      flex-shrink: 0;
+    }
+
+    dd {
+      font-weight: 600;
+      text-align: right;
+      color: var(--sb-text);
+    }
+  }
+
+  &__actions {
+    @include flex(stretch, flex-start, space(3), column);
+  }
+}
