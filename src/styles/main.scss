@@ -1,3 +1,7 @@
 // SolidBank — SCSS 7-1 Architecture Entry Point
+
 // 1. Vendors
 @use "vendors/fonts";
+
+// 2. Layout
+@use "layout/grid";

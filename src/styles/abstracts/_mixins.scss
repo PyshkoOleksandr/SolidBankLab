@@ -1,0 +1,113 @@
+@use "sass:map";
+@use "sass:math";
+@use "variables" as vars;
+@use "functions" as fn;
+
+/// Mobile-first breakpoint media query helper.
+@mixin respond($bp) {
+  @if not map.has-key(vars.$sb-breakpoints, $bp) {
+    @error "Unknown breakpoint `#{$bp}`. Use one of: #{map.keys(vars.$sb-breakpoints)}.";
+  }
+  $min-width: map.get(vars.$sb-breakpoints, $bp);
+  @media (min-width: $min-width) {
+    @content;
+  }
+}
+
+/// Flexible layout helper.
+@mixin flex($align: center, $justify: flex-start, $gap: 0, $direction: row) {
+  display: flex;
+  flex-direction: $direction;
+  align-items: $align;
+  justify-content: $justify;
+  @if $gap != 0 {
+    gap: $gap;
+  }
+}
+
+/// Space-between flex row.
+@mixin flex-between($gap: fn.space(3)) {
+  @include flex(center, space-between, $gap);
+}
+
+/// Responsive typography preset from Lab 1 Figma scale.
+@mixin typography($level) {
+  $config: map.get(vars.$sb-type-scale, $level);
+  font-size: fn.rem(map.get($config, mobile-size));
+  line-height: map.get($config, line-height);
+  font-weight: map.get($config, weight);
+
+  @if map.get($config, size) != map.get($config, mobile-size) {
+    @include respond(lg) {
+      font-size: fn.rem(map.get($config, size));
+    }
+  }
+}
+
+/// Reusable elevated surface card matching Figma 30% panels.
+@mixin surface-card($padding: fn.space(5), $radius: vars.$sb-radius-lg) {
+  background-color: var(--sb-surface);
+  border: 1px solid var(--sb-border);
+  border-radius: $radius;
+  padding: $padding;
+  transition: background-color vars.$sb-duration-base vars.$sb-ease-standard,
+    border-color vars.$sb-duration-base vars.$sb-ease-standard,
+    box-shadow vars.$sb-duration-fast vars.$sb-ease-standard;
+}
+
+/// Accessible keyboard focus indicator (WCAG 2.1 AA).
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--sb-accent);
+    outline-offset: 2px;
+  }
+}
+
+/// Minimum interactive touch target (WCAG 2.5.5 / Fitts's Law >= 44px).
+@mixin touch-target($size: vars.$sb-touch-min) {
+  min-height: $size;
+  min-width: $size;
+}
+
+/// Ellipsis text truncation.
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/// Custom Grid Mixin: Centered container with configurable gutter.
+@mixin make-container($max-width: vars.$sb-container-max, $gutter: vars.$sb-gutter-mobile) {
+  width: 100%;
+  max-width: $max-width;
+  margin-inline: auto;
+  padding-inline: $gutter;
+
+  @include respond(lg) {
+    padding-inline: vars.$sb-gutter-desktop;
+  }
+}
+
+/// Custom Grid Mixin: Flex row with negative gutter margins.
+@mixin make-row($gutter: vars.$sb-gutter-mobile) {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: math.div(-$gutter, 2);
+  row-gap: $gutter;
+
+  @include respond(lg) {
+    margin-inline: math.div(-(vars.$sb-gutter-desktop), 2);
+    row-gap: vars.$sb-gutter-desktop;
+  }
+}
+
+/// Custom Grid Mixin: Fractional column with gutter padding.
+@mixin make-col($span, $columns: vars.$sb-grid-columns-desktop, $gutter: vars.$sb-gutter-mobile) {
+  flex: 0 0 auto;
+  width: math.percentage(math.div($span, $columns));
+  padding-inline: math.div($gutter, 2);
+
+  @include respond(lg) {
+    padding-inline: math.div(vars.$sb-gutter-desktop, 2);
+  }
+}

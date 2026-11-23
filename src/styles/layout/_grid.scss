@@ -1,0 +1,32 @@
+@use "../abstracts" as *;
+
+// Bonus Lab 3: Custom 4/12-column responsive grid generated from mixins with gutters
+.sb-container {
+  @include make-container();
+}
+
+.sb-row {
+  @include make-row($sb-gutter-mobile);
+}
+
+@for $i from 1 through $sb-grid-columns-mobile {
+  .sb-col-#{$i} {
+    @include make-col($i, $sb-grid-columns-mobile, $sb-gutter-mobile);
+  }
+}
+
+@include respond(md) {
+  @for $i from 1 through $sb-grid-columns-desktop {
+    .sb-col-md-#{$i} {
+      @include make-col($i, $sb-grid-columns-desktop, $sb-gutter-mobile);
+    }
+  }
+}
+
+@include respond(lg) {
+  @for $i from 1 through $sb-grid-columns-desktop {
+    .sb-col-lg-#{$i} {
+      @include make-col($i, $sb-grid-columns-desktop, $sb-gutter-desktop);
+    }
+  }
+}
