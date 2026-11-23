@@ -1,0 +1,35 @@
+@use "../abstracts" as *;
+
+.sb-panel {
+  @include surface-card(space(4), $sb-radius-lg);
+  box-shadow: var(--sb-shadow-sm);
+
+  @include respond(lg) {
+    padding: space(6);
+  }
+
+  &__header {
+    @include flex-between(space(3));
+    margin-bottom: space(4);
+    flex-wrap: wrap;
+  }
+
+  &__title {
+    @include typography(h3);
+    color: var(--sb-text);
+  }
+}
+
+.sb-section {
+  @include flex(stretch, flex-start, space(4), column);
+
+  &__header {
+    @include flex-between(space(3));
+    flex-wrap: wrap;
+  }
+
+  &__title {
+    @include typography(h3);
+    color: var(--sb-text);
+  }
+}

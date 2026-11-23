@@ -1,0 +1,105 @@
+@use "../abstracts" as *;
+
+.sb-form {
+  @include flex(stretch, flex-start, space(6), column);
+
+  &__group {
+    @include flex(stretch, flex-start, space(5), column);
+  }
+
+  &__legend {
+    @include typography(h3);
+    margin-bottom: space(4);
+    color: var(--sb-text);
+  }
+
+  &__actions {
+    @include flex(center, flex-start, space(3));
+    flex-wrap: wrap;
+    padding-top: space(2);
+  }
+
+  &__status {
+    min-height: rem(20);
+    font-size: rem(14);
+    font-weight: 500;
+
+    &--success {
+      color: var(--sb-success);
+    }
+
+    &--error {
+      color: var(--sb-error);
+    }
+  }
+}
+
+.sb-field {
+  @include flex(stretch, flex-start, space(1), column);
+
+  &__label {
+    font-size: rem(14);
+    font-weight: 600;
+    color: var(--sb-text);
+  }
+
+  &__hint {
+    @include typography(caption);
+    color: var(--sb-text-muted);
+  }
+
+  &__error {
+    @include typography(caption);
+    color: var(--sb-error);
+    font-weight: 500;
+    min-height: rem(18);
+
+    &:empty {
+      display: none;
+    }
+  }
+}
+
+.sb-input,
+.sb-select {
+  @include touch-target();
+  width: 100%;
+  padding: space(3) space(4);
+  background-color: var(--sb-surface);
+  border: 1px solid var(--sb-border);
+  border-radius: $sb-radius-md;
+  color: var(--sb-text);
+  font-size: rem(16);
+  transition: border-color $sb-duration-fast $sb-ease-standard,
+    box-shadow $sb-duration-fast $sb-ease-standard,
+    background-color $sb-duration-fast $sb-ease-standard;
+
+  &::placeholder {
+    color: var(--sb-text-muted);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--sb-accent);
+    box-shadow: 0 0 0 2px var(--sb-accent-soft);
+  }
+
+  &[aria-invalid="true"],
+  &--error {
+    border-color: var(--sb-error);
+    box-shadow: 0 0 0 2px var(--sb-error-soft);
+  }
+}
+
+.sb-select {
+  cursor: pointer;
+
+  &--ghost {
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--sb-accent);
+    font-weight: 600;
+    width: auto;
+    padding-inline: space(3);
+  }
+}

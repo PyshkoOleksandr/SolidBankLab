@@ -1,0 +1,49 @@
+@use "../abstracts" as *;
+
+.sb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: space(1);
+  padding: space(1) space(3);
+  border-radius: $sb-radius-sm;
+  font-size: rem(12);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+
+  &--accent {
+    background-color: $sb-light-accent;
+    color: #ffffff;
+  }
+
+  &--dark {
+    background-color: #0b0f19;
+    color: #ffffff;
+  }
+
+  &--success {
+    background-color: var(--sb-success-soft);
+    color: var(--sb-success);
+  }
+
+  &--error {
+    background-color: var(--sb-error-soft);
+    color: var(--sb-error);
+  }
+}
+
+.sb-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: $sb-radius-pill;
+  flex-shrink: 0;
+
+  &--success {
+    background-color: var(--sb-success);
+  }
+
+  &--error {
+    background-color: var(--sb-error);
+  }
+}

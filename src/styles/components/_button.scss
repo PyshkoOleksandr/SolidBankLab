@@ -1,0 +1,95 @@
+@use "../abstracts" as *;
+
+.sb-btn {
+  @include flex(center, center, space(2));
+  @include touch-target();
+  @include focus-ring;
+  padding: space(2) space(5);
+  border: 1px solid transparent;
+  border-radius: $sb-radius-md;
+  font-size: rem(15);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  user-select: none;
+  transition: background-color $sb-duration-fast $sb-ease-standard,
+    border-color $sb-duration-fast $sb-ease-standard,
+    color $sb-duration-fast $sb-ease-standard,
+    transform $sb-duration-fast $sb-ease-standard;
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  &--primary {
+    background-color: var(--sb-accent);
+    border-color: var(--sb-accent);
+    color: #ffffff;
+
+    &:hover:not(:disabled) {
+      background-color: var(--sb-accent-hover);
+      border-color: var(--sb-accent-hover);
+    }
+  }
+
+  &--secondary {
+    background-color: var(--sb-control);
+    border-color: var(--sb-border);
+    color: var(--sb-text);
+
+    &:hover:not(:disabled) {
+      background-color: var(--sb-control-hover);
+      border-color: var(--sb-border-strong);
+    }
+
+    &[aria-pressed="true"] {
+      background-color: var(--sb-accent-soft);
+      border-color: var(--sb-accent);
+      color: var(--sb-accent);
+    }
+  }
+
+  &--ghost {
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--sb-accent);
+    padding-inline: space(3);
+
+    &:hover:not(:disabled) {
+      background-color: var(--sb-accent-soft);
+    }
+  }
+
+  &--danger {
+    background-color: var(--sb-error-soft);
+    border-color: var(--sb-error);
+    color: var(--sb-error);
+
+    &:hover:not(:disabled) {
+      background-color: var(--sb-error);
+      color: #ffffff;
+    }
+  }
+
+  &--sm {
+    min-height: 40px;
+    padding: space(2) space(3);
+    font-size: rem(14);
+    border-radius: $sb-radius-sm;
+  }
+
+  &--icon {
+    padding: space(2);
+    width: $sb-touch-min;
+    height: $sb-touch-min;
+  }
+
+  &--full {
+    width: 100%;
+  }
+}
