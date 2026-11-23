@@ -1,0 +1,39 @@
+@use "sass:math";
+@use "sass:color";
+@use "sass:map";
+@use "variables" as vars;
+
+/// Convert pixels to rem relative to root 16px font size.
+@function rem($px, $base: 16) {
+  $unitless-px: if(math.is-unitless($px), $px, math.div($px, 1px));
+  $unitless-base: if(math.is-unitless($base), $base, math.div($base, 1px));
+  @return math.div($unitless-px, $unitless-base) * 1rem;
+}
+
+/// Convert pixels to em relative to context size.
+@function em($px, $context: 16) {
+  $unitless-px: if(math.is-unitless($px), $px, math.div($px, 1px));
+  $unitless-ctx: if(math.is-unitless($context), $context, math.div($context, 1px));
+  @return math.div($unitless-px, $unitless-ctx) * 1em;
+}
+
+/// Mix two colors using modern sass:color API (replacement for legacy mix()).
+@function sb-color-mix($color-a, $color-b, $weight: 50%) {
+  @return color.mix($color-a, $color-b, $weight, $method: srgb);
+}
+
+/// Lookup spacing token from Gestalt 8pt spatial scale.
+@function space($step) {
+  @if not map.has-key(vars.$sb-spacers, $step) {
+    @error "Unknown spacing step `#{$step}`. Available: #{map.keys(vars.$sb-spacers)}.";
+  }
+  @return map.get(vars.$sb-spacers, $step);
+}
+
+/// Lookup semantic z-index layer.
+@function z($layer) {
+  @if not map.has-key(vars.$sb-z-layers, $layer) {
+    @error "Unknown z-index layer `#{$layer}`.";
+  }
+  @return map.get(vars.$sb-z-layers, $layer);
+}
