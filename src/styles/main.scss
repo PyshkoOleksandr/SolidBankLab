@@ -3,5 +3,13 @@
 // 1. Vendors
 @use "vendors/fonts";
 
-// 2. Layout
+// 2. Themes
+@use "themes/light";
+@use "themes/dark";
+
+// 3. Base
+@use "base/reset";
+@use "base/typography";
+
+// 4. Layout
 @use "layout/grid";

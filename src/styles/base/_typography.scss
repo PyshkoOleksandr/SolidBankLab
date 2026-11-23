@@ -1,0 +1,36 @@
+@use "../abstracts" as *;
+
+h1 {
+  @include typography(h1);
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  @include typography(h2);
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  @include typography(h3);
+  letter-spacing: -0.015em;
+}
+
+p {
+  @include typography(body);
+}
+
+small,
+figcaption {
+  @include typography(caption);
+  color: var(--sb-text-muted);
+}
+
+// Monospace tabular numbers for financial balances and transaction amounts
+.sb-bank-card__balance,
+.sb-cashback-card__amount,
+.sb-tx__amount,
+.sb-receipt__amount,
+.sb-analytics__value,
+.sb-limit-box__value {
+  font-variant-numeric: tabular-nums;
+}

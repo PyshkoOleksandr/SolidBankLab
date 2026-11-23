@@ -3,21 +3,25 @@
 @use "sass:map";
 @use "variables" as vars;
 
+/// Strip unit helper using modern @if syntax (no deprecated if() function).
+@function strip-unit($value) {
+  @if math.is-unitless($value) {
+    @return $value;
+  }
+  @return math.div($value, ($value * 0 + 1));
+}
+
 /// Convert pixels to rem relative to root 16px font size.
 @function rem($px, $base: 16) {
-  $unitless-px: if(math.is-unitless($px), $px, math.div($px, 1px));
-  $unitless-base: if(math.is-unitless($base), $base, math.div($base, 1px));
-  @return math.div($unitless-px, $unitless-base) * 1rem;
+  @return math.div(strip-unit($px), strip-unit($base)) * 1rem;
 }
 
 /// Convert pixels to em relative to context size.
 @function em($px, $context: 16) {
-  $unitless-px: if(math.is-unitless($px), $px, math.div($px, 1px));
-  $unitless-ctx: if(math.is-unitless($context), $context, math.div($context, 1px));
-  @return math.div($unitless-px, $unitless-ctx) * 1em;
+  @return math.div(strip-unit($px), strip-unit($context)) * 1em;
 }
 
-/// Mix two colors using modern sass:color API (replacement for legacy mix()).
+/// Mix two colors using modern sass:color API.
 @function sb-color-mix($color-a, $color-b, $weight: 50%) {
   @return color.mix($color-a, $color-b, $weight, $method: srgb);
 }

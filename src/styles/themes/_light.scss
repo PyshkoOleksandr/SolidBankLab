@@ -1,0 +1,26 @@
+@use "../abstracts" as *;
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --sb-bg: #{$sb-light-bg};
+  --sb-surface: #{$sb-light-surface};
+  --sb-surface-subtle: #{sb-color-mix($sb-light-bg, $sb-light-surface, 55%)};
+  --sb-text: #{$sb-light-text};
+  --sb-text-muted: #{$sb-light-text-muted};
+  --sb-accent: #{$sb-light-accent};
+  --sb-accent-hover: #{$sb-light-accent-hover};
+  --sb-accent-soft: #{sb-color-mix($sb-light-accent, $sb-light-surface, 12%)};
+  --sb-success: #{$sb-light-success};
+  --sb-success-soft: #{sb-color-mix($sb-light-success, $sb-light-surface, 12%)};
+  --sb-error: #{$sb-light-error};
+  --sb-error-soft: #{sb-color-mix($sb-light-error, $sb-light-surface, 10%)};
+  --sb-border: #{$sb-light-border};
+  --sb-border-strong: #{sb-color-mix($sb-light-text, $sb-light-surface, 26%)};
+  --sb-control: #{$sb-light-control};
+  --sb-control-hover: #{sb-color-mix($sb-light-text, $sb-light-control, 6%)};
+  --sb-card-black-bg: #{$sb-light-card-black};
+  --sb-card-white-bg: #{$sb-light-surface};
+  --sb-shadow-sm: 0 1px 2px rgba(11, 15, 25, 0.05);
+  --sb-shadow-md: 0 6px 20px rgba(11, 15, 25, 0.08);
+}

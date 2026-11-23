@@ -1,0 +1,35 @@
+@use "../abstracts" as *;
+
+@mixin dark-theme-vars {
+  color-scheme: dark;
+  --sb-bg: #{$sb-dark-bg};
+  --sb-surface: #{$sb-dark-surface};
+  --sb-surface-subtle: #{sb-color-mix($sb-dark-surface, $sb-dark-control, 65%)};
+  --sb-text: #{$sb-dark-text};
+  --sb-text-muted: #{$sb-dark-text-muted};
+  --sb-accent: #{$sb-dark-accent};
+  --sb-accent-hover: #{$sb-dark-accent-hover};
+  --sb-accent-soft: #{sb-color-mix($sb-dark-accent, $sb-dark-surface, 18%)};
+  --sb-success: #{$sb-dark-success};
+  --sb-success-soft: #{sb-color-mix($sb-dark-success, $sb-dark-surface, 16%)};
+  --sb-error: #{$sb-dark-error};
+  --sb-error-soft: #{sb-color-mix($sb-dark-error, $sb-dark-surface, 16%)};
+  --sb-border: #{$sb-dark-border};
+  --sb-border-strong: #{sb-color-mix($sb-dark-text, $sb-dark-surface, 32%)};
+  --sb-control: #{$sb-dark-control};
+  --sb-control-hover: #{sb-color-mix($sb-dark-text, $sb-dark-control, 8%)};
+  --sb-card-black-bg: #{$sb-dark-card-black};
+  --sb-card-white-bg: #ffffff;
+  --sb-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --sb-shadow-md: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="dark"] {
+  @include dark-theme-vars;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include dark-theme-vars;
+  }
+}
