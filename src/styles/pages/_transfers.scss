@@ -1,0 +1,76 @@
+@use "../abstracts" as *;
+
+.sb-transfers {
+  &__layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: space(4);
+
+    @include respond(lg) {
+      grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr);
+      gap: space(6);
+      align-items: start;
+    }
+  }
+
+  &__form-panel {
+    .sb-form {
+      gap: space(10);
+    }
+  }
+
+  &__aside {
+    @include flex(stretch, flex-start, space(6), column);
+  }
+
+  &__block {
+    @include flex(stretch, flex-start, space(3), column);
+  }
+}
+
+.sb-recipients-list {
+  @include flex(stretch, flex-start, space(2), column);
+
+  &__empty {
+    @include typography(caption);
+    color: var(--sb-text-muted);
+  }
+}
+
+.sb-recipient-btn {
+  @include flex-between(space(2));
+  @include touch-target();
+  @include focus-ring;
+  width: 100%;
+  padding: space(2) space(3);
+  border-radius: $sb-radius-sm;
+  border: 1px solid var(--sb-border);
+  background-color: var(--sb-surface-subtle);
+  color: var(--sb-text);
+  font-size: rem(14);
+  font-weight: 500;
+  text-align: left;
+  transition: border-color $sb-duration-fast $sb-ease-standard,
+    background-color $sb-duration-fast $sb-ease-standard;
+
+  &:hover {
+    border-color: var(--sb-accent);
+    background-color: var(--sb-accent-soft);
+  }
+}
+
+.sb-limit-box {
+  padding-top: space(4);
+  border-top: 1px solid var(--sb-border);
+
+  &__value {
+    font-size: rem(20);
+    font-weight: 700;
+    color: var(--sb-text);
+  }
+
+  &__note {
+    @include typography(caption);
+    color: var(--sb-text-muted);
+  }
+}
