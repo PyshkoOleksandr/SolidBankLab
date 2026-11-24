@@ -1,0 +1,217 @@
+@use "../abstracts" as *;
+
+.sb-dashboard {
+  &__cards-grid {
+    display: flex;
+    gap: space(4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: space(1);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    > * {
+      flex: 0 0 88%;
+      scroll-snap-align: start;
+    }
+
+    @include respond(md) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      overflow-x: visible;
+      padding-bottom: 0;
+
+      > * {
+        flex: auto;
+      }
+    }
+
+    @include respond(lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: space(5);
+    }
+  }
+
+  &__lower {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: space(4);
+
+    @include respond(lg) {
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: space(6);
+      align-items: start;
+    }
+  }
+}
+
+.sb-carousel-controls {
+  display: none;
+
+  @include respond(md) {
+    @include flex(center, flex-end, space(2));
+  }
+
+  &__hint {
+    @include typography(caption);
+    color: var(--sb-text-muted);
+    margin-right: space(1);
+  }
+}
+
+.sb-carousel-indicator {
+  @include flex-between(space(3));
+
+  @include respond(md) {
+    display: none;
+  }
+
+  &__dots {
+    @include flex(center, flex-start, space(1));
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: $sb-radius-pill;
+    background-color: var(--sb-border-strong);
+    transition: width $sb-duration-fast $sb-ease-standard,
+      background-color $sb-duration-fast $sb-ease-standard;
+
+    &--active {
+      width: 24px;
+      background-color: var(--sb-accent);
+    }
+  }
+
+  &__text {
+    @include typography(caption);
+    color: var(--sb-text-muted);
+  }
+}
+
+.sb-cashback-card {
+  @include flex(stretch, space-between, space(4), column);
+
+  &__info {
+    @include flex(flex-start, flex-start, space(2), column);
+  }
+
+  &__title {
+    @include typography(caption);
+    font-weight: 600;
+    color: var(--sb-text-muted);
+  }
+
+  &__amount {
+    font-size: rem(28);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--sb-success);
+  }
+
+  &__rates {
+    @include typography(caption);
+    color: var(--sb-text-muted);
+  }
+}
+
+.sb-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: space(3);
+
+  @include respond(md) {
+    @include flex(center, flex-start, space(3));
+    flex-wrap: wrap;
+  }
+}
+
+.sb-recent {
+  &__mobile-all {
+    margin-top: space(4);
+
+    @include respond(md) {
+      display: none;
+    }
+  }
+}
+
+.sb-analytics {
+  @include flex(stretch, flex-start, space(4), column);
+
+  &__summary {
+    @include typography(caption);
+    color: var(--sb-text-muted);
+  }
+
+  &__list {
+    @include flex(stretch, flex-start, space(4), column);
+  }
+
+  &__item {
+    @include flex(stretch, flex-start, space(2), column);
+    padding: space(3);
+    border-radius: $sb-radius-md;
+    background-color: var(--sb-surface-subtle);
+  }
+
+  &__row {
+    @include flex-between(space(2));
+    font-size: rem(14);
+    font-weight: 600;
+  }
+
+  &__label {
+    color: var(--sb-text);
+  }
+
+  &__value {
+    color: var(--sb-text-muted);
+  }
+}
+
+.sb-progress {
+  width: 100%;
+  height: 8px;
+  appearance: none;
+  border: 0;
+  border-radius: $sb-radius-pill;
+  overflow: hidden;
+  background-color: var(--sb-control);
+
+  &::-webkit-progress-bar {
+    background-color: var(--sb-control);
+    border-radius: $sb-radius-pill;
+  }
+
+  &--accent::-webkit-progress-value {
+    background-color: var(--sb-accent);
+    border-radius: $sb-radius-pill;
+  }
+
+  &--accent::-moz-progress-bar {
+    background-color: var(--sb-accent);
+  }
+
+  &--success::-webkit-progress-value {
+    background-color: var(--sb-success);
+    border-radius: $sb-radius-pill;
+  }
+
+  &--success::-moz-progress-bar {
+    background-color: var(--sb-success);
+  }
+
+  &--muted::-webkit-progress-value {
+    background-color: var(--sb-text-muted);
+    border-radius: $sb-radius-pill;
+  }
+
+  &--muted::-moz-progress-bar {
+    background-color: var(--sb-text-muted);
+  }
+}
