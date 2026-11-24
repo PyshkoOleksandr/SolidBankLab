@@ -36,15 +36,7 @@
   }
 
   &__lower {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: space(4);
-
-    @include respond(lg) {
-      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-      gap: space(6);
-      align-items: start;
-    }
+    @include split-workspace(1.55fr, 280px);
   }
 }
 

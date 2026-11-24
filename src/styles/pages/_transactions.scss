@@ -54,15 +54,7 @@
 
 .sb-transactions {
   &__layout {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: space(4);
-
-    @include respond(lg) {
-      grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr);
-      gap: space(6);
-      align-items: start;
-    }
+    @include split-workspace(1.8fr, 300px);
   }
 
   &__status {

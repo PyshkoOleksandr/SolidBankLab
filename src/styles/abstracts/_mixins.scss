@@ -76,6 +76,19 @@
   white-space: nowrap;
 }
 
+/// Reusable two-column asymmetric workspace grid (1-col mobile, split desktop).
+@mixin split-workspace($left-ratio: 1.7fr, $right-min: 300px) {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: fn.space(4);
+
+  @include respond(lg) {
+    grid-template-columns: minmax(0, $left-ratio) minmax($right-min, 1fr);
+    gap: fn.space(6);
+    align-items: start;
+  }
+}
+
 /// Custom Grid Mixin: Centered container with configurable gutter.
 @mixin make-container($max-width: vars.$sb-container-max, $gutter: vars.$sb-gutter-mobile) {
   width: 100%;

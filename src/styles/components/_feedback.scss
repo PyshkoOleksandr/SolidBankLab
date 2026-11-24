@@ -1,0 +1,85 @@
+@use "../abstracts" as *;
+
+.sb-feedback {
+  margin-bottom: space(3);
+
+  &:empty {
+    display: none;
+  }
+}
+
+.sb-alert {
+  @include flex-between(space(3));
+  flex-wrap: wrap;
+  padding: space(3) space(4);
+  border-radius: $sb-radius-md;
+  border: 1px solid var(--sb-border);
+  font-size: rem(14);
+  font-weight: 500;
+
+  &--error {
+    background-color: var(--sb-error-soft);
+    border-color: var(--sb-error);
+    color: var(--sb-error);
+  }
+
+  &--info {
+    background-color: var(--sb-accent-soft);
+    border-color: var(--sb-accent);
+    color: var(--sb-accent);
+  }
+}
+
+.sb-skeleton {
+  height: 68px;
+  border-radius: $sb-radius-md;
+  background-color: var(--sb-control);
+  animation: sb-pulse 1.2s ease-in-out infinite;
+}
+
+.sb-empty-state {
+  padding: space(8) space(4);
+  text-align: center;
+  color: var(--sb-text-muted);
+  border: 1px dashed var(--sb-border);
+  border-radius: $sb-radius-md;
+
+  &__title {
+    font-size: rem(16);
+    font-weight: 600;
+    color: var(--sb-text);
+    margin-bottom: space(1);
+  }
+}
+
+.sb-toast-container {
+  position: fixed;
+  right: space(4);
+  bottom: space(4);
+  z-index: z(toast);
+  @include flex(flex-end, flex-end, space(2), column);
+  max-width: min(360px, calc(100vw - #{space(8)}));
+  pointer-events: none;
+}
+
+.sb-toast {
+  pointer-events: auto;
+  padding: space(3) space(4);
+  border-radius: $sb-radius-md;
+  border: 1px solid var(--sb-border);
+  background-color: var(--sb-surface);
+  color: var(--sb-text);
+  box-shadow: var(--sb-shadow-md);
+  font-size: rem(14);
+  font-weight: 500;
+  animation: sb-slide-up $sb-duration-base $sb-ease-standard both;
+
+  &--success {
+    border-color: var(--sb-success);
+  }
+
+  &--error {
+    border-color: var(--sb-error);
+    color: var(--sb-error);
+  }
+}
