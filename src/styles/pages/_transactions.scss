@@ -1,0 +1,79 @@
+@use "../abstracts" as *;
+
+.sb-toolbar {
+  @include flex(stretch, flex-start, space(3), column);
+
+  @include respond(lg) {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: space(3);
+  }
+
+  &__search {
+    position: relative;
+    flex: 1 1 260px;
+  }
+
+  &__search-icon {
+    position: absolute;
+    left: space(3);
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--sb-text-muted);
+    font-size: rem(15);
+  }
+
+  &__input {
+    padding-left: rem(40);
+  }
+
+  &__filters {
+    @include flex(center, flex-start, space(2));
+    flex-wrap: wrap;
+  }
+
+  &__controls {
+    @include flex(center, space-between, space(2));
+    flex-wrap: wrap;
+
+    @include respond(lg) {
+      margin-left: auto;
+    }
+  }
+
+  &__select-wrap {
+    flex: 1 1 auto;
+
+    @include respond(md) {
+      flex: 0 0 auto;
+    }
+  }
+}
+
+.sb-transactions {
+  &__layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: space(4);
+
+    @include respond(lg) {
+      grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr);
+      gap: space(6);
+      align-items: start;
+    }
+  }
+
+  &__status {
+    @include typography(caption);
+    color: var(--sb-text-muted);
+  }
+
+  .sb-receipt {
+    @include respond(lg) {
+      position: sticky;
+      top: space(6);
+    }
+  }
+}
