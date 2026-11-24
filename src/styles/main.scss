@@ -13,6 +13,10 @@
 
 // 4. Layout
 @use "layout/grid";
+@use "layout/shell";
+@use "layout/sidebar";
+@use "layout/header";
+@use "layout/footer";
 
 // 5. Components
 @use "components/button";

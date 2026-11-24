@@ -1,0 +1,83 @@
+@use "../abstracts" as *;
+
+.sb-topbar {
+  @include surface-card(space(3) space(4), $sb-radius-lg);
+  box-shadow: var(--sb-shadow-sm);
+
+  @include respond(lg) {
+    padding: space(5) space(6);
+  }
+
+  &__mobile {
+    @include flex-between(space(2));
+
+    @include respond(md) {
+      display: none;
+    }
+  }
+
+  &__mobile-brand {
+    @include flex(center, center, space(2));
+    font-size: rem(17);
+    font-weight: 700;
+    color: var(--sb-text);
+  }
+
+  &__mobile-title {
+    font-size: rem(17);
+    font-weight: 700;
+    color: var(--sb-text);
+  }
+
+  &__desktop {
+    display: none;
+
+    @include respond(md) {
+      @include flex-between(space(4));
+      flex-wrap: wrap;
+    }
+  }
+
+  &__heading {
+    @include flex(flex-start, flex-start, space(1), column);
+  }
+
+  &__title {
+    @include typography(h2);
+    color: var(--sb-text);
+  }
+
+  &__subtitle {
+    @include typography(caption);
+    color: var(--sb-text-muted);
+  }
+
+  &__actions {
+    @include flex(center, flex-end, space(3));
+    flex-wrap: wrap;
+  }
+}
+
+.sb-profile-chip {
+  @include flex(center, center, space(2));
+  @include touch-target();
+  @include focus-ring;
+  padding: space(1) space(4) space(1) space(2);
+  border-radius: $sb-radius-md;
+  background-color: var(--sb-control);
+  border: 1px solid var(--sb-border);
+  font-size: rem(14);
+  font-weight: 600;
+  color: var(--sb-text);
+  transition: background-color $sb-duration-fast $sb-ease-standard;
+
+  &:hover {
+    background-color: var(--sb-control-hover);
+  }
+
+  &__avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: $sb-radius-pill;
+  }
+}

@@ -1,0 +1,40 @@
+@use "../abstracts" as *;
+
+.sb-shell {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding: space(4);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: space(4);
+
+  @include respond(md) {
+    padding: space(5);
+    gap: space(5);
+  }
+
+  @include respond(lg) {
+    padding: space(6);
+    grid-template-columns: $sb-sidebar-width minmax(0, 1fr);
+    gap: space(6);
+    align-items: start;
+  }
+
+  &__content {
+    min-width: 0;
+    @include flex(stretch, flex-start, space(4), column);
+
+    @include respond(lg) {
+      gap: space(6);
+    }
+  }
+}
+
+.sb-main {
+  @include flex(stretch, flex-start, space(4), column);
+
+  @include respond(lg) {
+    gap: space(6);
+  }
+}

@@ -1,0 +1,41 @@
+@use "../abstracts" as *;
+
+.sb-footer {
+  @include flex(flex-start, space-between, space(3), column);
+  padding-top: space(4);
+  margin-top: space(2);
+  border-top: 1px solid var(--sb-border);
+  color: var(--sb-text-muted);
+  font-size: rem(13);
+
+  @include respond(md) {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  &__meta {
+    @include flex(flex-start, flex-start, space(1), column);
+  }
+
+  &__copy,
+  &__security {
+    font-size: rem(13);
+    color: var(--sb-text-muted);
+  }
+
+  &__list {
+    @include flex(center, flex-start, space(4));
+    flex-wrap: wrap;
+  }
+
+  &__link {
+    @include focus-ring;
+    color: var(--sb-text-muted);
+    font-weight: 500;
+    transition: color $sb-duration-fast $sb-ease-standard;
+
+    &:hover {
+      color: var(--sb-accent);
+    }
+  }
+}

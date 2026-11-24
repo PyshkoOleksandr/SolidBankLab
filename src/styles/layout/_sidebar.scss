@@ -1,0 +1,111 @@
+@use "../abstracts" as *;
+
+.sb-sidebar {
+  display: none;
+
+  @include respond(md) {
+    @include surface-card(space(3) space(4), $sb-radius-lg);
+    @include flex-between(space(4));
+    box-shadow: var(--sb-shadow-sm);
+  }
+
+  @include respond(lg) {
+    position: sticky;
+    top: space(6);
+    min-height: calc(100vh - #{space(12)});
+    padding: space(5) space(4);
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: space(6);
+  }
+
+  &__security {
+    display: none;
+
+    @include respond(lg) {
+      @include surface-card(space(4), $sb-radius-md);
+      @include flex(stretch, flex-start, space(3), column);
+      background-color: var(--sb-surface-subtle);
+      margin-top: auto;
+    }
+  }
+
+  &__perk {
+    font-size: rem(13);
+    font-weight: 700;
+    color: var(--sb-text);
+  }
+
+  &__status {
+    @include flex(center, flex-start, space(2));
+    font-size: rem(13);
+    font-weight: 500;
+    color: var(--sb-success);
+  }
+}
+
+.sb-brand {
+  @include flex(center, flex-start, space(3));
+  @include focus-ring;
+  border-radius: $sb-radius-sm;
+
+  &__logo {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  &__name {
+    font-size: rem(19);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--sb-text);
+  }
+}
+
+.sb-nav {
+  &__list {
+    @include flex(center, flex-start, space(2));
+
+    @include respond(lg) {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  &__link {
+    @include flex(center, flex-start, space(3));
+    @include touch-target();
+    @include focus-ring;
+    padding: space(2) space(4);
+    border-radius: $sb-radius-md;
+    font-size: rem(15);
+    font-weight: 500;
+    color: var(--sb-text-muted);
+    transition: background-color $sb-duration-fast $sb-ease-standard,
+      color $sb-duration-fast $sb-ease-standard;
+
+    &:hover {
+      background-color: var(--sb-control);
+      color: var(--sb-text);
+    }
+
+    &--active {
+      background-color: var(--sb-accent);
+      color: #ffffff;
+      font-weight: 600;
+
+      &:hover {
+        background-color: var(--sb-accent-hover);
+        color: #ffffff;
+      }
+    }
+  }
+
+  &__icon {
+    font-size: rem(16);
+    width: 20px;
+    text-align: center;
+  }
+}
