@@ -10,6 +10,9 @@
 // 3. Base
 @use "base/reset";
 @use "base/typography";
+@use "base/utilities";
+@use "base/animations";
+@use "base/print";
 
 // 4. Layout
 @use "layout/grid";

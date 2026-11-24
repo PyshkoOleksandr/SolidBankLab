@@ -1,0 +1,53 @@
+@use "../abstracts" as *;
+
+// Generated spacing utilities from Gestalt 8pt $sb-spacers map
+@each $key, $value in $sb-spacers {
+  .u-mt-#{$key} {
+    margin-top: $value;
+  }
+
+  .u-mb-#{$key} {
+    margin-bottom: $value;
+  }
+
+  .u-p-#{$key} {
+    padding: $value;
+  }
+
+  .u-gap-#{$key} {
+    gap: $value;
+  }
+}
+
+// Accessible screen-reader-only utility
+.u-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Responsive visibility utilities
+.u-hide-mobile {
+  display: none;
+
+  @include respond(md) {
+    display: initial;
+  }
+}
+
+.u-hide-desktop {
+  @include respond(lg) {
+    display: none;
+  }
+}
+
+.u-text-muted {
+  color: var(--sb-text-muted);
+}

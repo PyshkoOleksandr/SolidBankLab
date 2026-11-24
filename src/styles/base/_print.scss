@@ -1,0 +1,47 @@
+@media print {
+  *,
+  *::before,
+  *::after {
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .sb-sidebar,
+  .sb-topbar__mobile,
+  .sb-topbar__actions,
+  .sb-toolbar,
+  .sb-quick-actions,
+  .sb-carousel-controls,
+  .sb-carousel-indicator,
+  .sb-pagination,
+  .sb-receipt__actions,
+  .sb-form__actions,
+  .sb-footer,
+  .sb-toast-container {
+    display: none !important;
+  }
+
+  .sb-shell {
+    display: block;
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .sb-panel,
+  .sb-bank-card,
+  .sb-tx {
+    border: 1px solid #999999 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .sb-bank-card__bg {
+    display: none !important;
+  }
+
+  a[href]::after {
+    content: "";
+  }
+}

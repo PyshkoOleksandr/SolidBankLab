@@ -1,0 +1,70 @@
+@use "../abstracts" as *;
+
+@keyframes sb-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sb-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sb-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sb-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.sb-anim-appear {
+  animation: sb-appear $sb-duration-base $sb-ease-standard both;
+}
+
+.sb-anim-fade {
+  animation: sb-fade-in $sb-duration-base $sb-ease-standard both;
+}
+
+.sb-anim-slide {
+  animation: sb-slide-up $sb-duration-base $sb-ease-standard both;
+}
+
+.sb-panel,
+.sb-bank-card {
+  animation: sb-appear $sb-duration-base $sb-ease-standard both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
