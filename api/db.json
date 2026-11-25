@@ -1,0 +1,107 @@
+{
+  "sb_cards": [
+    {
+      "id": 1,
+      "tier": "BLACK · USD",
+      "tierLabel": "Black Platinum USD Debit Card",
+      "variant": "black",
+      "badgeVariant": "accent",
+      "holder": "OLEKSANDR PYSHKO",
+      "currency": "USD",
+      "symbol": "$",
+      "balance": 14850.4,
+      "maskedNumber": "4441 •••• •••• 4829",
+      "last4": "4829",
+      "network": "VISA Platinum",
+      "frozen": false
+    },
+    {
+      "id": 2,
+      "tier": "WHITE · EUR",
+      "tierLabel": "White World EUR Debit Card",
+      "variant": "white",
+      "badgeVariant": "dark",
+      "holder": "OLEKSANDR PYSHKO",
+      "currency": "EUR",
+      "symbol": "€",
+      "balance": 4210.0,
+      "maskedNumber": "5375 •••• •••• 9104",
+      "last4": "9104",
+      "network": "Mastercard World",
+      "frozen": false
+    }
+  ],
+  "sb_cashback": [
+    {
+      "id": 1,
+      "balance": 148.6,
+      "currency": "USD",
+      "rates": "2% Electronics · 5% Cinema"
+    }
+  ],
+  "sb_transactions": [
+    { "id": 1, "merchant": "Apple Store Kyiv", "category": "Electronics", "mcc": "5732", "type": "expense", "amount": 1199.0, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 23.98, "cashbackNote": "+2% Cashback", "status": "Completed", "reference": "#SB-99482", "date": "2026-10-16T14:20:00Z", "starred": true, "comment": "MacBook Air accessories" },
+    { "id": 2, "merchant": "IT Consulting Payout · IBAN", "category": "Salary", "mcc": "6012", "type": "income", "amount": 3450.0, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 0, "cashbackNote": "Zero Fee", "status": "Completed", "reference": "#SB-99479", "date": "2026-10-15T10:05:00Z", "starred": true, "comment": "October engineering sprint" },
+    { "id": 3, "merchant": "Silpo Supermarket", "category": "Groceries", "mcc": "5411", "type": "expense", "amount": 64.2, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 1.28, "cashbackNote": "+2% Cashback", "status": "Completed", "reference": "#SB-99471", "date": "2026-10-14T19:30:00Z", "starred": false, "comment": "Weekly groceries" },
+    { "id": 4, "merchant": "JetBrains IDE Subscription", "category": "Software", "mcc": "5734", "type": "expense", "amount": 24.9, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 1.25, "cashbackNote": "+5% Cashback", "status": "Completed", "reference": "#SB-99465", "date": "2026-10-12T09:15:00Z", "starred": false, "comment": "IntelliJ IDEA Ultimate" },
+    { "id": 5, "merchant": "Maria S. · Card Transfer", "category": "Top Up", "mcc": "4829", "type": "income", "amount": 180.0, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 0, "cashbackNote": "Instant", "status": "Completed", "reference": "#SB-99458", "date": "2026-10-10T17:40:00Z", "starred": false, "comment": "Split dinner bill" },
+    { "id": 6, "merchant": "GitHub Copilot Pro", "category": "Software", "mcc": "5734", "type": "expense", "amount": 19.0, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 0.95, "cashbackNote": "+5% Cashback", "status": "Completed", "reference": "#SB-99450", "date": "2026-10-10T08:05:00Z", "starred": false, "comment": "Monthly developer tools" },
+    { "id": 7, "merchant": "Alex K. Transfer", "category": "Top Up", "mcc": "4829", "type": "income", "amount": 250.0, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 0, "cashbackNote": "Zero Fee", "status": "Completed", "reference": "#SB-99444", "date": "2026-10-09T18:12:00Z", "starred": false, "comment": "Shared travel expenses" },
+    { "id": 8, "merchant": "Rozetka Tech Hub", "category": "Electronics", "mcc": "5732", "type": "expense", "amount": 149.5, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 2.99, "cashbackNote": "+2% Cashback", "status": "Completed", "reference": "#SB-99438", "date": "2026-10-09T14:00:00Z", "starred": false, "comment": "USB-C docking hub" },
+    { "id": 9, "merchant": "Novus Market", "category": "Groceries", "mcc": "5411", "type": "expense", "amount": 48.75, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 0.98, "cashbackNote": "+2% Cashback", "status": "Completed", "reference": "#SB-99431", "date": "2026-10-08T19:45:00Z", "starred": false, "comment": "Fresh produce" },
+    { "id": 10, "merchant": "AWS Cloud Services", "category": "Software", "mcc": "7372", "type": "expense", "amount": 62.4, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 3.12, "cashbackNote": "+5% Cashback", "status": "Completed", "reference": "#SB-99425", "date": "2026-10-08T11:30:00Z", "starred": false, "comment": "Pet-project PostgreSQL RDS" },
+    { "id": 11, "merchant": "Milk Bar Kyiv", "category": "Dining", "mcc": "5812", "type": "expense", "amount": 34.5, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 0.69, "cashbackNote": "+2% Cashback", "status": "Completed", "reference": "#SB-99418", "date": "2026-10-07T13:20:00Z", "starred": false, "comment": "Team lunch" },
+    { "id": 12, "merchant": "Uklon Ride Kyiv", "category": "Transport", "mcc": "4121", "type": "expense", "amount": 12.8, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 0.26, "cashbackNote": "+2% Cashback", "status": "Completed", "reference": "#SB-99412", "date": "2026-10-07T08:40:00Z", "starred": false, "comment": "Commute to KPI campus" },
+    { "id": 13, "merchant": "Freelance UI Audit · IBAN", "category": "Salary", "mcc": "6012", "type": "income", "amount": 620.0, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 0, "cashbackNote": "Zero Fee", "status": "Completed", "reference": "#SB-99405", "date": "2026-10-06T16:15:00Z", "starred": false, "comment": "Design system consultation" },
+    { "id": 14, "merchant": "Figma Professional", "category": "Software", "mcc": "5734", "type": "expense", "amount": 15.0, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 0.75, "cashbackNote": "+5% Cashback", "status": "Completed", "reference": "#SB-99399", "date": "2026-10-06T09:00:00Z", "starred": false, "comment": "Monthly Figma plan" },
+    { "id": 15, "merchant": "Silpo Express", "category": "Groceries", "mcc": "5411", "type": "expense", "amount": 42.8, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 0.86, "cashbackNote": "+2% Cashback", "status": "Completed", "reference": "#SB-99392", "date": "2026-10-05T20:10:00Z", "starred": false, "comment": "Evening groceries" },
+    { "id": 16, "merchant": "Planeta Kino IMAX", "category": "Dining", "mcc": "7832", "type": "expense", "amount": 28.0, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 1.4, "cashbackNote": "+5% Cashback", "status": "Completed", "reference": "#SB-99386", "date": "2026-10-05T18:00:00Z", "starred": false, "comment": "Cinema tickets" },
+    { "id": 17, "merchant": "Dmytro M. · SolidBank", "category": "Transfer", "mcc": "4829", "type": "expense", "amount": 120.0, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 0, "cashbackNote": "0% Fee", "status": "Completed", "reference": "#SB-99379", "date": "2026-10-04T15:30:00Z", "starred": false, "comment": "Shared studio desk" },
+    { "id": 18, "merchant": "GoodWine Market", "category": "Groceries", "mcc": "5411", "type": "expense", "amount": 86.4, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 1.73, "cashbackNote": "+2% Cashback", "status": "Completed", "reference": "#SB-99371", "date": "2026-10-04T12:15:00Z", "starred": false, "comment": "Weekend dinner ingredients" },
+    { "id": 19, "merchant": "DigitalOcean Hosting", "category": "Software", "mcc": "7372", "type": "expense", "amount": 36.0, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 1.8, "cashbackNote": "+5% Cashback", "status": "Completed", "reference": "#SB-99365", "date": "2026-10-03T10:25:00Z", "starred": false, "comment": "Spring Boot staging droplet" },
+    { "id": 20, "merchant": "Cashback Jar Withdrawal", "category": "Top Up", "mcc": "6012", "type": "income", "amount": 130.0, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 0, "cashbackNote": "Instant", "status": "Completed", "reference": "#SB-99359", "date": "2026-10-03T09:05:00Z", "starred": false, "comment": "September cashback payout" },
+    { "id": 21, "merchant": "Comfy Electronics", "category": "Electronics", "mcc": "5732", "type": "expense", "amount": 89.0, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 1.78, "cashbackNote": "+2% Cashback", "status": "Completed", "reference": "#SB-99351", "date": "2026-10-02T17:50:00Z", "starred": false, "comment": "Mechanical keyboard switches" },
+    { "id": 22, "merchant": "Bolt Kyiv", "category": "Transport", "mcc": "4121", "type": "expense", "amount": 9.4, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 0.19, "cashbackNote": "+2% Cashback", "status": "Completed", "reference": "#SB-99344", "date": "2026-10-02T14:10:00Z", "starred": false, "comment": "City center ride" },
+    { "id": 23, "merchant": "Takava Coffee-Buffet", "category": "Dining", "mcc": "5814", "type": "expense", "amount": 14.2, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 0.28, "cashbackNote": "+2% Cashback", "status": "Completed", "reference": "#SB-99338", "date": "2026-10-02T09:40:00Z", "starred": false, "comment": "Filter coffee and croissant" },
+    { "id": 24, "merchant": "Linear App Subscription", "category": "Software", "mcc": "5734", "type": "expense", "amount": 16.0, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 0.8, "cashbackNote": "+5% Cashback", "status": "Completed", "reference": "#SB-99330", "date": "2026-10-01T18:20:00Z", "starred": false, "comment": "Issue tracking workspace" },
+    { "id": 25, "merchant": "ATB Market", "category": "Groceries", "mcc": "5411", "type": "expense", "amount": 31.6, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 0.63, "cashbackNote": "+2% Cashback", "status": "Completed", "reference": "#SB-99322", "date": "2026-10-01T16:05:00Z", "starred": false, "comment": "Household supplies" },
+    { "id": 26, "merchant": "Anna K. · Card Transfer", "category": "Top Up", "mcc": "4829", "type": "income", "amount": 320.0, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 0, "cashbackNote": "Zero Fee", "status": "Completed", "reference": "#SB-99315", "date": "2026-10-01T13:10:00Z", "starred": false, "comment": "Reimbursement for tickets" },
+    { "id": 27, "merchant": "Kyivstar Fiber Internet", "category": "Software", "mcc": "4814", "type": "expense", "amount": 18.5, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 0.37, "cashbackNote": "+2% Cashback", "status": "Completed", "reference": "#SB-99309", "date": "2026-10-01T10:00:00Z", "starred": false, "comment": "Gigabit home internet" },
+    { "id": 28, "merchant": "Honey Cafe Podil", "category": "Dining", "mcc": "5812", "type": "expense", "amount": 22.9, "currency": "USD", "cardId": 1, "cardName": "SolidBank Black •• 4829", "cashback": 0.46, "cashbackNote": "+2% Cashback", "status": "Completed", "reference": "#SB-99301", "date": "2026-10-01T08:30:00Z", "starred": false, "comment": "Breakfast meeting" }
+  ],
+  "sb_recipients": [
+    {
+      "id": 1,
+      "name": "Dmytro M.",
+      "label": "Dmytro M. — SolidBank •• 3104",
+      "account": "4441 1144 8892 3104",
+      "bank": "SolidBank"
+    },
+    {
+      "id": 2,
+      "name": "Anna K.",
+      "label": "Anna K. — Card •• 7712",
+      "account": "5375 4112 9048 7712",
+      "bank": "SolidBank"
+    },
+    {
+      "id": 3,
+      "name": "EUR Vault",
+      "label": "EUR Vault — SolidBank •• 9104",
+      "account": "5375 8820 3311 9104",
+      "bank": "SolidBank"
+    }
+  ],
+  "sb_settings": [
+    {
+      "id": 1,
+      "fullName": "Oleksandr Pyshko",
+      "email": "oleksandr.pyshko@solidbank.io",
+      "verifiedVia": "Diia",
+      "dailyLimit": 2500,
+      "dynamicCvv": true,
+      "cardFrozen": false,
+      "theme": "system"
+    }
+  ]
+}
