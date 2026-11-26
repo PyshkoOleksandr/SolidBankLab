@@ -13,3 +13,10 @@
 - Built reusable SCSS functions (`rem`, `em`, `sb-color-mix`, `space`, `z`) and mixins (`respond`, `flex`, `typography`, `surface-card`, `focus-ring`, `touch-target`, `split-workspace`, plus custom 4/12-column grid mixins `make-container`, `make-row`, `make-col` with gutters).
 - Added `@each`-generated spacing utilities, visibility helpers, keyframe animation system (`sb-appear`, `sb-fade-in`, `sb-slide-up`, `prefers-reduced-motion`), and `@media print` receipt styles.
 - Deduplicated responsive layout rules into shared mixins; verified zero Sass/ESLint warnings.
+
+## Lab 4 — Vanilla JS Interactivity & REST API (Nov 25–26, 2026)
+- Built `api/db.json` with 2 dual-tier bank cards, Cashback Jar, 28 realistic October transactions, 3 saved recipients, and security settings; configured `json-server` on port `5174` with `concurrently`.
+- Fixed `json-server` route rewrite in `api/routes.json` using wildcard `"/api/*": "/sb_$1"` after testing revealed exact route mappings dropped query parameters (`_page`, `_limit`, `q`).
+- Implemented `axios` HTTP client with interceptors, dual-layer TTL `CacheManager` (in-memory + `localStorage`), Pub/Sub `Store`, `ThemeManager`, and dependency-free `HashRouter` with query-string sync.
+- Implemented class-based services (`TransactionService`, `CardService`, `SettingsService`) and UI components (`ListView`, `Paginator`, `ReceiptView`) with event delegation, debounced search, filtering, sorting, and `dayjs` date formatting.
+- Added Optimistic UI with snapshot rollback on API error for transaction starring, card freezing, and cashback withdrawal; verified clean `npm run lint` and `npm run build`.
