@@ -4,7 +4,7 @@ import { Paginator } from "../components/paginator.js";
 import { ReceiptView } from "../components/receiptView.js";
 import { HashRouter } from "../core/router.js";
 import { Store } from "../core/store.js";
-import { debounce, el, qs, qsa } from "../core/utils.js";
+import { debounce, el, qs, qsa, toast } from "../core/utils.js";
 
 const PAGE_LIMIT = 6;
 
@@ -37,14 +37,17 @@ export class TransactionsController {
     this.feedbackEl = qs("[data-tx-feedback]");
 
     this.listView = new ListView(qs("[data-tx-list]"), {
-      onSelect: (id) => this.selectItem(id)
+      onSelect: (id) => this.selectItem(id),
+      onToggleStar: (id) => this.handleToggleStar(id)
     });
 
     this.paginator = new Paginator(qs("[data-tx-pagination]"), {
       onPageChange: (page) => this._updateQuery({ page })
     });
 
-    this.receiptView = new ReceiptView(qs("[data-tx-receipt]"));
+    this.receiptView = new ReceiptView(qs("[data-tx-receipt]"), {
+      onToggleStar: (id) => this.handleToggleStar(id)
+    });
   }
 
   init() {
@@ -134,6 +137,60 @@ export class TransactionsController {
 
   selectItem(id) {
     this.router.navigate(`/item/${id}`, this._buildCurrentQuery());
+  }
+
+  /**
+   * Optimistic UI toggle for starring transactions with full snapshot rollback on API error.
+   */
+  async handleToggleStar(id) {
+    const state = this.store.get();
+    const target =
+      state.items.find((t) => Number(t.id) === Number(id)) ||
+      (state.selectedItem && Number(state.selectedItem.id) === Number(id) ? state.selectedItem : null);
+
+    if (!target) {
+      return;
+    }
+
+    const nextStarred = !target.starred;
+    const prevSnapshot = {
+      items: state.items.map((t) => ({ ...t })),
+      selectedItem: state.selectedItem ? { ...state.selectedItem } : null,
+      counts: { ...state.counts }
+    };
+
+    const optimisticItems = state.items.map((t) =>
+      Number(t.id) === Number(id) ? { ...t, starred: nextStarred } : t
+    );
+    const optimisticSelected =
+      state.selectedItem && Number(state.selectedItem.id) === Number(id)
+        ? { ...state.selectedItem, starred: nextStarred }
+        : state.selectedItem;
+    const optimisticCounts = {
+      ...state.counts,
+      starred: Math.max(0, state.counts.starred + (nextStarred ? 1 : -1))
+    };
+
+    this.store.set({
+      items: optimisticItems,
+      selectedItem: optimisticSelected,
+      counts: optimisticCounts
+    });
+
+    try {
+      await transactionService.toggleStar(id, nextStarred);
+      toast.show(
+        nextStarred ? `Starred "${target.merchant}"` : `Removed star from "${target.merchant}"`,
+        "success"
+      );
+
+      if (state.type === "starred" && !nextStarred) {
+        this.fetchTransactions();
+      }
+    } catch (err) {
+      this.store.set(prevSnapshot);
+      toast.show(`Could not save favorite — reverted (${err.message})`, "error");
+    }
   }
 
   _handleRoute(ctx) {
