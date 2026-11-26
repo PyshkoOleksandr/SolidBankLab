@@ -1,12 +1,3 @@
 {
-  "/api/cards": "/sb_cards",
-  "/api/cards/:id": "/sb_cards/:id",
-  "/api/cashback": "/sb_cashback",
-  "/api/cashback/:id": "/sb_cashback/:id",
-  "/api/transactions": "/sb_transactions",
-  "/api/transactions/:id": "/sb_transactions/:id",
-  "/api/recipients": "/sb_recipients",
-  "/api/recipients/:id": "/sb_recipients/:id",
-  "/api/settings": "/sb_settings",
-  "/api/settings/:id": "/sb_settings/:id"
+  "/api/*": "/sb_$1"
 }
