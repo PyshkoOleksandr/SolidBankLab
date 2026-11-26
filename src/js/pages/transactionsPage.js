@@ -1,6 +1,7 @@
 import { transactionService } from "../api/transactionService.js";
 import { ListView } from "../components/listView.js";
 import { Paginator } from "../components/paginator.js";
+import { ReceiptView } from "../components/receiptView.js";
 import { HashRouter } from "../core/router.js";
 import { Store } from "../core/store.js";
 import { debounce, el, qs, qsa } from "../core/utils.js";
@@ -19,6 +20,7 @@ export class TransactionsController {
       q: "",
       sort: "date_desc",
       selectedId: null,
+      selectedItem: null,
       loading: true,
       error: null
     });
@@ -41,6 +43,8 @@ export class TransactionsController {
     this.paginator = new Paginator(qs("[data-tx-pagination]"), {
       onPageChange: (page) => this._updateQuery({ page })
     });
+
+    this.receiptView = new ReceiptView(qs("[data-tx-receipt]"));
   }
 
   init() {
@@ -202,11 +206,21 @@ export class TransactionsController {
 
       const currentSelected = this.store.get().selectedId;
       const nextSelected = currentSelected || (items[0] ? items[0].id : null);
+      let selectedItem = items.find((t) => Number(t.id) === Number(nextSelected)) || null;
+
+      if (!selectedItem && nextSelected) {
+        try {
+          selectedItem = await transactionService.getById(nextSelected);
+        } catch {
+          selectedItem = items[0] || null;
+        }
+      }
 
       this.store.set({
         items,
         total,
-        selectedId: nextSelected,
+        selectedId: selectedItem ? selectedItem.id : nextSelected,
+        selectedItem,
         loading: false,
         error: null
       });
@@ -261,6 +275,10 @@ export class TransactionsController {
       total: state.total,
       limit: PAGE_LIMIT
     });
+
+    if (state.selectedItem) {
+      this.receiptView.render(state.selectedItem);
+    }
   }
 
   _renderCounts(counts) {
